@@ -19,7 +19,7 @@
 set -u
 D=$(cd "$(dirname "$0")/.." && pwd); T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 NAUTY=${NAUTY:-}
-make -C "$D" -s bin/score9 bin/poolext || { echo "FAIL: build"; exit 1; }
+make -C "$D" -s bin/score9 bin/poolext bin/geext || { echo "FAIL: build"; exit 1; }
 S=$D/bin/score9; F=$D/tests/data; fail=0
 ok() { echo "ok: $*"; }; no() { echo "FAIL: $*"; fail=1; }
 s9() { CG9_FAMILY=ge7 "$S" "$1" < "$F/s9_w_ge7.g6" 2> /dev/null; }
