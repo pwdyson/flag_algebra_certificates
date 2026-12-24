@@ -1,0 +1,17 @@
+claim: family ge5, windows all, deg none
+host order n = 17
+windows before the complement reduction: 66308
+window classes (isomorphism and complementation): 33156
+family ge5: squares only, no local list J
+windows_ge5.g6: sha256 of the sorted list matches expected/lists.sha256
+host n = 17; 2120 squares; largest |integer| in the file 2^19.7 (limit 2^62)
+window total bound B = 2^69.1 (limit 2^126); local sum bound L = 2^0.0 (limit 2^126)
+OVERFLOW BOUND OK
+claimed windows (all): 33156 of 33156
+score9: host 17, 2120 terms, pools 135/45, mode regrouped, forbidden regular orders 5..9, no local terms
+score9: 33156 windows scored; claimed 33156, negative 33156, maximum total -1200952803316; other windows 0, of them >= 0: 0
+pool lines: 2, every weight 0 (squares only; no local inequalities to check)
+n 17 seed 1: PASS
+mutant (must FAIL): n 17 seed 1: FAIL
+negative control (host order 16, first 20,000 claimed windows): 18600 windows >= 0 (must be > 0)
+CERTIFICATE VERIFIED: every graph on 17 vertices has a regular induced subgraph on at least five vertices

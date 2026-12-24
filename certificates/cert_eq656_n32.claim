@@ -1,0 +1,5 @@
+family eq656
+windows all
+deg none
+sha256 2631486af3f8366d6e5729bd27778ccffb5e3f5249066dec97b19042376f476d
+statement every graph on 32 vertices has a K5 or a regular induced subgraph on exactly six vertices

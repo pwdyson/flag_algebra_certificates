@@ -1,0 +1,23 @@
+claim: family ge6, windows all, deg none
+host order n = 32
+windows before the complement reduction: 188560
+window classes (isomorphism and complementation): 94293
+J pair counts by order 0..: 1 1 2 4 10 27 90 362 1753 9392 48008 175693 272961 64517 1486 26 0
+J pair list: 574333 graphs
+J triple counts by order 0..: 1 1 2 3 6 10 15 14 6 1 1 0
+J triple list: 60 graphs
+windows_ge6.g6: sha256 of the sorted list matches expected/lists.sha256
+J_pair.g6: sha256 of the sorted list matches expected/lists.sha256
+host n = 32; 4537 squares; largest |integer| in the file 2^23.5 (limit 2^62)
+window total bound B = 2^71.9 (limit 2^126); local sum bound L = 2^37.3 (limit 2^126)
+OVERFLOW BOUND OK
+claimed windows (all): 94293 of 94293
+score9: host 32, 4537 terms, pools 135/45, mode regrouped, forbidden regular orders 6..9
+score9: 94293 windows scored; claimed 94293, negative 94293, maximum total -2294030988624; other windows 0, of them >= 0: 0
+order 16: graphs       0; triple-free   0
+total graphs 574333, triple-free 60; min L2 214053, min L3 0
+PASS: every local inequality holds
+n 32 seed 1: PASS
+mutant (must FAIL): n 32 seed 1: FAIL
+negative control (24 rooted3 squares removed, first 20,000 claimed windows): 12451 windows >= 0 (must be > 0)
+CERTIFICATE VERIFIED: every graph on 32 vertices has a regular induced subgraph on at least six vertices

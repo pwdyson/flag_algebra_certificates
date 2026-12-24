@@ -1,0 +1,5 @@
+family eq6
+windows noC7
+deg none
+sha256 c02f7183a2fc2058e04eb36bedc2780bd632d44f1aec33aa1ab4ba2b50f7c1a0
+statement every graph on 35 vertices with no regular induced 6-vertex subgraph contains C7 or its complement as an induced subgraph

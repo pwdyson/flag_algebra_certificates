@@ -1,0 +1,5 @@
+family eq6
+windows all
+deg none
+sha256 5838fcb8146f0ae487d35ec027f631993ea914e95e209c29538e118d46f4a5ff
+statement every graph on 36 vertices has a regular induced subgraph on exactly six vertices

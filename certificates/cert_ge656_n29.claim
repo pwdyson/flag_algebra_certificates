@@ -1,0 +1,5 @@
+family ge656
+windows all
+deg none
+sha256 2f135ef87a6465669d5d4492c80eeb75cf1c7893265c9297295427ca69543824
+statement every graph on 29 vertices has a K5 or a regular induced subgraph on at least six vertices

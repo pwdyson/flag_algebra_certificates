@@ -1,0 +1,25 @@
+claim: family eq6, windows all, deg 14 19
+host order n = 34
+degree line: deg 14 19 48398598 (hosts with every degree in [14, 19]; a + b = n - 1; weight >= 0)
+noreg6: 274668 graphs read, 191776 with no regular induced 6-vertex subgraph
+windows before the complement reduction: 191776
+window classes (isomorphism and complementation): 95902
+J pair counts by order 0..: 1 1 2 4 10 27 90 362 1753 9392 48008 175693 272961 64517 1486 26 0
+J pair list: 574333 graphs
+J triple counts by order 0..: 1 1 2 3 6 10 15 14 6 1 1 0
+J triple list: 60 graphs
+windows.g6: sha256 of the sorted list matches expected/lists.sha256
+J_pair.g6: sha256 of the sorted list matches expected/lists.sha256
+host n = 34; 4102 squares; largest |integer| in the file 2^25.5 (limit 2^62)
+window total bound B = 2^72.2 (limit 2^126); local sum bound L = 2^35.4 (limit 2^126)
+OVERFLOW BOUND OK
+claimed windows (all): 95902 of 95902
+score9: host 34, 4102 terms, pools 135/45, mode regrouped, forbidden regular orders 6..6
+score9: 95902 windows scored; claimed 95902, negative 95902, maximum total -3084528231704; other windows 0, of them >= 0: 0
+order 16: graphs       0; triple-free   0
+total graphs 574333, triple-free 60; min L2 1910, min L3 0
+PASS: every local inequality holds
+n 34 seed 1: PASS
+mutant (must FAIL): n 34 seed 1: FAIL
+negative control (degree line removed, first 20,000 claimed windows): 18375 windows >= 0 (must be > 0)
+CERTIFICATE VERIFIED: every graph on 34 vertices with no regular induced 6-vertex subgraph has a vertex of degree outside [14, 19]

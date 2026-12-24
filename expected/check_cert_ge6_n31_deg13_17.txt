@@ -1,0 +1,24 @@
+claim: family ge6, windows all, deg 13 17
+host order n = 31
+degree line: deg 13 17 4793621 (hosts with every degree in [13, 17]; a + b = n - 1; weight >= 0)
+windows before the complement reduction: 188560
+window classes (isomorphism and complementation): 94293
+J pair counts by order 0..: 1 1 2 4 10 27 90 362 1753 9392 48008 175693 272961 64517 1486 26 0
+J pair list: 574333 graphs
+J triple counts by order 0..: 1 1 2 3 6 10 15 14 6 1 1 0
+J triple list: 60 graphs
+windows_ge6.g6: sha256 of the sorted list matches expected/lists.sha256
+J_pair.g6: sha256 of the sorted list matches expected/lists.sha256
+host n = 31; 3255 squares; largest |integer| in the file 2^23.5 (limit 2^62)
+window total bound B = 2^71.2 (limit 2^126); local sum bound L = 2^37.3 (limit 2^126)
+OVERFLOW BOUND OK
+claimed windows (all): 94293 of 94293
+score9: host 31, 3255 terms, pools 135/45, mode regrouped, forbidden regular orders 6..9
+score9: 94293 windows scored; claimed 94293, negative 94293, maximum total -2805448925688; other windows 0, of them >= 0: 0
+order 16: graphs       0; triple-free   0
+total graphs 574333, triple-free 60; min L2 410, min L3 0
+PASS: every local inequality holds
+n 31 seed 1: PASS
+mutant (must FAIL): n 31 seed 1: FAIL
+negative control (degree line removed, first 20,000 claimed windows): 17815 windows >= 0 (must be > 0)
+CERTIFICATE VERIFIED: every graph on 31 vertices with no regular induced subgraph on 6 or more vertices has a vertex of degree outside [13, 17]

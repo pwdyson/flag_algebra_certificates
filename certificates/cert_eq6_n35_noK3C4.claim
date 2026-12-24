@@ -1,0 +1,5 @@
+family eq6
+windows noK3C4
+deg none
+sha256 055bdec639958455c9d821835081e914bcd937d4f162259230589114afc4ffc9
+statement every graph on 35 vertices with no regular induced 6-vertex subgraph contains K3+C4 or its complement as an induced subgraph

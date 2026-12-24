@@ -1,0 +1,5 @@
+family eq6
+windows all
+deg 14 19
+sha256 46a27c11564e4aa6609b894da27dc31a492b56a6c9442f5e19483c1ac92c4efb
+statement every graph on 34 vertices with no regular induced 6-vertex subgraph has a vertex of degree outside [14, 19]

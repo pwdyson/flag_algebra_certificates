@@ -1,0 +1,5 @@
+family eq6
+windows no8
+deg none
+sha256 f6985d199cc8222a5767253f0ba3ac62f821b1c80251a1d9c932da306c19abbf
+statement every graph on 35 vertices with no regular induced 6-vertex subgraph contains a regular induced subgraph on 8 vertices

@@ -1,0 +1,5 @@
+family ge6
+windows all
+deg 12 16
+sha256 042fb61d4d3148af28bfd54db8aef37e30cf537973bda75702dbe676102cbeb8
+statement every graph on 29 vertices with no regular induced subgraph on 6 or more vertices has a vertex of degree outside [12, 16]

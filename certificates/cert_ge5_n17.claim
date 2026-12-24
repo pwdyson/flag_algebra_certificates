@@ -1,0 +1,5 @@
+family ge5
+windows all
+deg none
+sha256 61530444837b5b5d1fac4304f9d777e8862200af3a9949f85cb1e1fedb2a6108
+statement every graph on 17 vertices has a regular induced subgraph on at least five vertices

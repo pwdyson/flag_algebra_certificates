@@ -1,0 +1,19 @@
+# REUSE.toml (REUSE specification 3.x, https://reuse.software): licence of every file, by path, so that files which
+# cannot carry a header (certificates, expected outputs, checksum lists) are covered; the programs also have a licence
+# line of their own. Check with: reuse lint
+# Code: GPL-3.0-or-later. Certificates, expected outputs, checksum lists and documentation: CC-BY-4.0.
+version = 1
+
+[[annotations]]
+path = ["src/**", "scripts/**", "tests/**", "check.sh", "check_all.sh", "Makefile", ".gitignore"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Paul W. Dyson"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = ["certificates/**", "expected/**", "SHA256SUMS", "README.md", "METHOD.md", "F_MINUS_T.md", "CITATION.cff", "REUSE.toml"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Paul W. Dyson"
+SPDX-License-Identifier = "CC-BY-4.0"
+# COPYING (the GPL text, kept at the root for GitHub's licence detection) and LICENSES/ need no entry: REUSE ignores
+# COPYING* / LICENSE* files and the LICENSES/ directory.

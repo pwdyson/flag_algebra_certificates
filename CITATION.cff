@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use these certificates or these programs, please cite them as below."
+title: "Sum-of-squares certificates for regular induced subgraphs on five, six and seven vertices"
+authors:
+  - family-names: Dyson
+    given-names: Paul W.
+    orcid: "https://orcid.org/0009-0007-6325-3514"
+license:
+  - GPL-3.0-or-later
+  - CC-BY-4.0
+version: "0.1.0"
+date-released: "2026-12-25"
+repository-code: "https://github.com/pwdyson/flag_algebra_certificates"
+references:
+  - type: article
+    authors:
+      - family-names: Dyson
+        given-names: Paul W.
+      - family-names: McKay
+        given-names: Brendan D.
+    title: "Ramsey numbers for regular induced subgraphs"
+    identifiers:
+      - type: other
+        value: "arXiv:2604.08215"
+  - type: article
+    authors:
+      - family-names: Dyson
+        given-names: Paul W.
+    title: "Upper bounds for Ramsey numbers for regular induced subgraphs of order six"
+    identifiers:
+      - type: other
+        value: "arXiv:2612.14762"
+  - type: article
+    authors:
+      - family-names: Freitas Ramos
+        given-names: Arthur
+      - family-names: Barros Hulak
+        given-names: David
+      - family-names: de Queiroz
+        given-names: Ruy J. G. B.
+    title: "Upper bounds for Ramsey numbers of regular induced subgraphs, with verified certificates"
+    identifiers:
+      - type: other
+        value: "hexagon:2612.00338v2"

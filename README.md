@@ -1,0 +1,238 @@
+# Sum-of-squares certificates for regular induced subgraphs on five, six and seven vertices
+
+New results:
+
+- **N_{>=7} <= 93**: every graph on 93 vertices has a regular induced subgraph on at least seven vertices. The
+  previous bound was 106 [FBQ].
+- **N_7 <= 165**: every graph on 165 vertices has a regular induced subgraph on exactly seven vertices. The previous
+  bound was the Ramsey bound R(7,7) <= 492 [Rad].
+
+**What 93 settles:**
+
+- **f(n) - t(n) >= 1 for n = 102, 103, 104 and 105.** These four orders were the gap in the known range, so now
+  f(n) > t(n) for every n with 7 <= n <= 204.
+- **f(n) - t(n) >= 2 for 93 <= n <= 101**, where at least 1 was known.
+
+Here f(n) is the largest k such that every graph on n vertices has a regular induced subgraph on at least k vertices, and
+t(n) is the largest k with R(k,k) <= n, the size of clique or independent set that Ramsey's theorem guarantees. A clique
+or an independent set is regular, so f(n) >= t(n); Erdős [Er1, Er2] asked whether f(n) - t(n) tends to infinity. [FBQ]
+proved f(n) > t(n) for 7 <= n <= 101 and for 106 <= n <= 204. N_{>=7} <= 93 gives f(n) >= 7 for every n >= 93, while
+t(n) = 5 for 93 <= n <= 101 and t(n) <= 6 for n = 102 to 105. `F_MINUS_T.md` has a table of what is proved about f(n),
+t(n) and their difference for every n up to 300.
+
+Exactly six vertices:
+
+- **N_6 <= 34 is one step away.** `cert_eq6_n34_deg14_19` proves that a graph on 34 vertices with no regular induced
+  subgraph on six vertices must have a vertex of degree outside [14, 19]. We expect a computation in progress to show,
+  by the end of January 2027, that no such graph has a vertex of degree outside that range. The two together would give
+  N_6 <= 34.
+- In the meantime we match Engøy's **N_6 <= 36** [E], which needs no condition on the degrees, with a simpler
+  certificate.
+
+Five vertices: **N_{>=5} <= 17**, which confirms, by a different method, the upper bound in Dyson and McKay's exact value
+N_{>=5} = 17 [DM26]; theirs was an exhaustive computer search.
+
+## Quick start
+
+You need a 64-bit C compiler with `__int128` (GCC or Clang), GNU make, bash, Python 3, `sha256sum` or `shasum`, and nauty
+(https://pallini.di.uniroma1.it/; its programs `geng`, `labelg` and `complg`).
+
+1. **Get the certificates.** They are too large for the repository (403 MB in all), so a clone contains only their claim
+   files. Download the `cert_*.txt` files, or the archive that contains them all, from this repository's Releases page
+   and put them in `certificates/`.
+2. **Check the fastest one** (about 5 minutes). It proves N_{>=5} <= 17:
+
+       export NAUTY=/path/to/nauty        # the directory with geng, labelg and complg; not needed if on the PATH
+       bash check.sh certificates/cert_ge5_n17.txt 4
+
+   The 4 is the number of parallel scoring processes. The last line should be
+
+       CERTIFICATE VERIFIED: every graph on 17 vertices has a regular induced subgraph on at least five vertices
+
+3. **Check them all** (several hours):
+
+       bash check_all.sh 4
+
+   This prints one PASS or FAIL line per certificate and compares each output with the one in `expected/`.
+
+`check.sh` compiles the programs, refuses a certificate whose SHA-256 is not the one in its claim file, and writes a log
+`check_<certificate>_<time>.log`.
+
+## Notation
+
+All graphs are simple, and "a regular induced k" is short for a regular induced subgraph on k vertices.
+
+- N_{>=k}: the smallest order n at which no graph can avoid having a regular induced subgraph of order k or more.
+- N_k: the same for a regular induced subgraph of order exactly k.
+- N_{>=6}(5,6) and N_6(5,6): the same for k = 6, but only for graphs in which K5 is absent: the smallest order n at which
+  every graph with no K5 has a regular induced subgraph on at least six, or exactly six, vertices.
+
+## History
+
+- Dyson and McKay [DM26] give lower bounds, among them N_{>=6} >= 21 and N_6 >= 28 (a graph on 27 vertices with no
+  regular induced subgraph on six vertices).
+- Freitas Ramos, Barros Hulak and de Queiroz [FBQ] proved N_{>=6} <= 35 and N_{>=7} <= 106 with integer
+  sum-of-squares certificates.
+- Dyson [D26] improved this to N_{>=6} <= 29 and proved N_6 <= 52 (previously only the Ramsey bound N_6 <= 160).
+- Octopus Math [O] proved N_6 <= 47, with a Lean formalisation.
+- Engøy [E] proved N_6 <= 36 with a certificate on nine-vertex windows.
+
+Besides the results at the top, this repository gives (all in "Results" below):
+
+- N_{>=6} <= 32 by a certificate alone, and N_{>=6} <= 31 and 30 with the degree theorem of [D26];
+- for N_6, several results at 33 to 35 vertices under conditions on the degrees or on the subgraphs;
+- N_5 <= 23 (the exact value is 21 [DM26]);
+- N_6(5,6) <= 32 and N_{>=6}(5,6) <= 29, with the method adapted to families that are not closed under complements.
+
+This repository contains seventeen integer certificates (tables below), the programs that check them in exact
+arithmetic, and programs that regenerate from scratch every list the check runs over. No solver, floating point or
+external data is involved in the check, with one exception: the cap values of `cert_eq7_n165` rest on five published
+Ramsey numbers R(3,t).
+
+## Results
+
+Each certificate is checked by `check.sh` against its claim file (`certificates/<name>.claim`: the family, the windows
+that must score negative, the degree range, the certificate's SHA-256, the statement). Some certificates
+need a condition on the graph: every degree in a given range, or a given subgraph absent. Their results are stated both
+ways: as a property that every graph without a regular induced six must have, and as the bound that follows once the
+condition is proved.
+
+**At least seven (N_{>=7}).** Known: 30 <= N_{>=7} [DM26]; N_{>=7} <= 106 [FBQ].
+
+| certificate | n | result |
+|---|---|---|
+| `cert_ge7_n93` | 93 | **N_{>=7} <= 93**: every graph on 93 vertices has a regular induced subgraph on at least seven vertices. Improves 106 [FBQ]; seven cap lines, whose values `check.sh` recomputes from scratch |
+
+**Exactly seven (N_7).** Known: N_7 <= R(7,7) <= 492 [Rad].
+
+| certificate | n | result |
+|---|---|---|
+| `cert_eq7_n165` | 165 | **N_7 <= 165**: every graph on 165 vertices has a regular induced subgraph on exactly seven vertices. Rests on published Ramsey numbers as well as on the certificate: its thirteen cap values follow from R(3,3), .., R(3,7) |
+
+**At least six (N_{>=6}).** Known: 21 <= N_{>=6} <= 29 [DM26, D26]; previous certificate bound N_{>=6} <= 35 [FBQ].
+
+| certificate | n | result |
+|---|---|---|
+| `cert_ge6_n32` | 32 | **N_{>=6} <= 32** (improves the certificate bound 35 of [FBQ]) |
+| `cert_ge6_n31_deg13_17` | 31 | every graph on 31 vertices with no regular induced subgraph on six or more vertices requires a vertex of degree outside [13, 17]. [D26] proves that every degree of such a graph on n >= 21 vertices lies in [n - 18, 17], which is [13, 17] here, so **N_{>=6} <= 31** |
+| `cert_ge6_n30_deg12_17` | 30 | every such graph on 30 vertices requires a vertex of degree outside [12, 17]. By the same theorem of [D26] every degree lies in [n - 18, 17], which is [12, 17] here, so **N_{>=6} <= 30** |
+| `cert_ge6_n29_deg12_16` | 29 | every such graph on 29 vertices requires a vertex of degree outside [12, 16]; equivalently, none has all its degrees in [12, 16] |
+
+The bounds 31 and 30 rest on the degree theorem of [D26] as well as on the certificate; 32 rests on the certificate
+alone. None improves N_{>=6} <= 29 [D26]; they show how far the certificate method reaches by itself.
+
+**Exactly six (N_6).** Known: 28 <= N_6 [DM26]; N_6 <= 36 [E].
+
+| certificate | n | result |
+|---|---|---|
+| `cert_eq6_n36` | 36 | **N_6 <= 36**: the bound of Engøy [E], by a new, independent certificate with fewer and different square blocks (compared below the table) |
+| `cert_eq6_n35_noK3C4` | 35 | every graph on 35 vertices with no regular induced six contains K3+C4 (a triangle and a 4-cycle, disjoint) or its complement as an induced subgraph. Equivalently: a proof that such a graph cannot contain K3+C4 or its complement would give N_6 <= 35 |
+| `cert_eq6_n35_noC7` | 35 | every graph on 35 vertices with no regular induced six contains C7 (the 7-cycle) or its complement as an induced subgraph. Equivalently: a proof that such a graph cannot contain C7 or its complement would give N_6 <= 35 |
+| `cert_eq6_n35_no8` | 35 | every graph on 35 vertices with no regular induced six contains a regular induced subgraph on 8 vertices. Equivalently: a proof that such a graph cannot contain a regular induced subgraph on 8 vertices would give N_6 <= 35 |
+| `cert_eq6_n35_deg15_19` | 35 | every graph on 35 vertices with no regular induced six requires a vertex of degree outside [15, 19]. Equivalently: a proof that all degrees of such a graph lie in [15, 19] would give N_6 <= 35 |
+| `cert_eq6_n34_deg14_19` | 34 | every graph on 34 vertices with no regular induced six requires a vertex of degree outside [14, 19]. The computation in progress mentioned at the top should show that every degree of such a graph on n vertices, 28 <= n <= 35, lies in [n - 20, 19], which is [14, 19] at 34; this certificate would then give **N_6 <= 34** |
+| `cert_eq6_n33_deg14_18` | 33 | every graph on 33 vertices with no regular induced six requires a vertex of degree outside [14, 18]. The computation above gives [13, 19] at 33; N_6 <= 33 would also need degree 19 (equivalently 13, by complementing) excluded |
+
+So every graph on 35 vertices with no regular induced six contains induced copies of K3+C4-type, C7-type and regular
+8-vertex subgraphs, and requires a vertex of degree outside [15, 19]; excluding any one of these four would prove
+N_6 <= 35.
+
+The certificate for 36 uses the same nine-vertex windows and local terms as Engøy's [E], but one kind of square (pair
+squares on five roots) instead of five, 18 square blocks instead of 360 and 1,671 square lines instead of 2,542.
+
+**Five vertices (N_{>=5}, N_5): a calibration.** Known exactly: N_{>=5} = 17 and N_5 = 21 [DM26], by exhaustive
+computer search. These certificates test how close the method comes when the answer is known.
+
+| certificate | n | result |
+|---|---|---|
+| `cert_ge5_n17` | 17 | **N_{>=5} <= 17**: every graph on 17 vertices has a regular induced subgraph on at least five vertices. This is the exact value [DM26], reached by squares alone |
+| `cert_eq5_n23` | 23 | **N_5 <= 23**: every graph on 23 vertices has a regular induced subgraph on exactly five vertices. Two above the exact value 21 [DM26] |
+
+**At least six, in graphs with no K5 (N_{>=6}(5,6)).** Known: N_{>=6}(5,6) = 20 [D26], by exhaustive computer search.
+
+| certificate | n | result |
+|---|---|---|
+| `cert_ge656_n29` | 29 | **N_{>=6}(5,6) <= 29**: every graph on 29 vertices with no K5 has a regular induced subgraph on at least six vertices. This shows how far the certificate method reaches here: it proves 29, not the exact value 20. It has 31 cap lines, whose values `check.sh` recomputes from scratch |
+
+**Exactly six, in graphs with no K5 (N_6(5,6)).** Known: N_6(5,6) = 27 [D26], by exhaustive computer search.
+
+| certificate | n | result |
+|---|---|---|
+| `cert_eq656_n32` | 32 | **N_6(5,6) <= 32**: every graph on 32 vertices with no K5 has a regular induced subgraph on exactly six vertices. This shows how far the certificate method reaches here: it proves 32, not the exact value 27 |
+
+## How the proof works
+
+Suppose a graph G on n vertices has no regular induced subgraph of the forbidden orders. Pick nine of its vertices at
+random. A certificate gives every such sample an integer score, built so that
+
+- the **average** score over all samples from G is at least 0, because the score is a sum of squares and of terms known to
+  be nonnegative for such a graph; and
+- the total score of **every** nine-vertex graph that G could contain is negative.
+
+Both cannot hold, so G does not exist. The first point is an identity, proved in `METHOD.md`; the second is a finite list
+of integer computations, 33,156 to 168,680 of them depending on the certificate. `check.sh` does those computations
+exactly. The certificates themselves were found by numerical optimisation and then rounded to integers; how they were
+found plays no part in the proof.
+
+`METHOD.md` has the full argument, how the certificates differ from each other, and the file format in enough detail to
+write an independent checker.
+
+## What has to be trusted
+
+- **The programs here**, about 1,700 lines of C, Python and shell, and the compiler. All proof arithmetic is on integers, and
+  `scripts/bound.py` checks that nothing can overflow. `score9.c` was written from the formulas in Engøy's note [E] and
+  his description of the file format, without using his programs; it was first used to check his certificate
+  independently.
+- **nauty**, which generates the graphs on nine vertices and removes isomorphic copies. The lists are regenerated on every
+  run, and their sizes and SHA-256 are compared with recorded values.
+- **Published Ramsey numbers**, for `cert_eq7_n165` only: R(3,3) = 6, R(3,4) = 9, R(3,5) = 14, R(3,6) = 18, R(3,7) = 23 [Rad].
+- **The degree theorem of [D26]**, for N_{>=6} <= 31 and N_{>=6} <= 30 only.
+
+Each run also includes controls that must fail: a deliberately wrong identity, and
+the same certificate at an order where a graph of the family exists or with a needed part removed.
+
+## Running time
+
+With 4 to 6 processes most certificates take 5 to 15 minutes. `cert_eq7_n165`, `cert_eq656_n32` and `cert_ge656_n29` take 20 to
+30 minutes, and `cert_ge7_n93` about an hour, most of it for the cap values (one process).
+
+## Files
+
+- `check.sh`, `check_all.sh` -- check one certificate, or all of them.
+- `certificates/` -- a claim file `cert_*.claim` for each of the seventeen certificates; the certificates go here too.
+- `METHOD.md` -- the argument and the file format.
+- `F_MINUS_T.md` -- table of f(n), t(n) and f(n) - t(n) for n <= 300.
+- `src/` -- `score9.c`: exact window scores. `local_check.c`: the local sums. `overlap36.c`: the identity test.
+  `noreg6.c`, `regtypes.c`: the window filters. `jenum.c`: the local graphs. `poolext.c`, `geext.c`: the cap values.
+- `scripts/` -- the list generators, the overflow bound and the cap checks.
+- `expected/` -- the expected output of each check (without times), and the SHA-256 of the sorted lists.
+- `tests/` -- regression tests of the programs: `for t in tests/test_*.sh; do bash "$t"; done`.
+- `SHA256SUMS` -- the SHA-256 of every file, the certificates included.
+
+## References
+
+- [DM26] P. W. Dyson and B. D. McKay, arXiv:2604.08215.
+- [D26] P. W. Dyson, *Upper bounds for Ramsey numbers for regular induced subgraphs of order six*, arXiv:2612.14762.
+- [Er1] P. Erdős, *On some of my favourite problems in various branches of combinatorics*, Annals of Discrete Mathematics 51
+  (1992), 69-79.
+- [Er2] P. Erdős, *Some of my favorite solved and unsolved problems in graph theory*, Quaestiones Mathematicae 16 (1993),
+  333-350.
+- [FBQ] A. Freitas Ramos, D. Barros Hulak and R. J. G. B. de Queiroz, *Upper bounds for Ramsey numbers of regular
+  induced subgraphs, with verified certificates*, hexagon:2612.00338v2,
+  https://hexagonmath.org/abs/2612.00338v2.
+- [R] A. A. Razborov, *Flag algebras*, Journal of Symbolic Logic 72 (2007), 1239-1282.
+- [Rad] S. P. Radziszowski, *Small Ramsey numbers*, Electronic Journal of Combinatorics, Dynamic Survey 1.
+- [E] T. N. Engøy, *Are 36 people enough?*, note and certificate (14 Dec 2026),
+  https://github.com/TheodorNEngoy/six-people/tree/main/36
+- [O] Octopus Math, *math-killer*, a Lean proof of N_6 <= 47, https://github.com/octopus-sios/math-killer
+
+## Licence
+
+Two licences, assigned by path in `REUSE.toml` (REUSE specification, https://reuse.software; check with
+`reuse lint`):
+
+- the programs (`src/`, `scripts/`, `tests/`, `check.sh`, `check_all.sh`, `Makefile`): GNU GPL-3.0-or-later, text in
+  `LICENSES/GPL-3.0-or-later.txt` (also `COPYING`);
+- the certificates, expected outputs, checksum lists and this documentation (`certificates/`, `expected/`,
+  `SHA256SUMS`, `README.md`, `METHOD.md`, `F_MINUS_T.md`, `CITATION.cff`, `REUSE.toml`): Creative Commons Attribution 4.0
+  International (CC-BY-4.0), text in `LICENSES/CC-BY-4.0.txt`.

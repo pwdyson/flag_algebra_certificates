@@ -1,0 +1,5 @@
+family eq5
+windows all
+deg none
+sha256 3da34a547d59a12d29e222dd43483971dd994eb102f1a853184ab4aba675bdeb
+statement every graph on 23 vertices has a regular induced subgraph on exactly five vertices

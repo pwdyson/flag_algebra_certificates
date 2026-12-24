@@ -1,0 +1,5 @@
+family ge6
+windows all
+deg none
+sha256 f271dbba07af64cf01d66f8ea143b2a614804cdd6b04a6566440dac59d5c1c96
+statement every graph on 32 vertices has a regular induced subgraph on at least six vertices

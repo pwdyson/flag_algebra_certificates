@@ -1,0 +1,22 @@
+claim: family eq656, windows all, deg none
+host order n = 32
+window classes (isomorphism only): 168680
+J pair counts by order 0..: 1 1 2 4 10 27 90 362 1753 9392 48008 175693 272961 64517 1486 26 0
+J pair list: 574333 graphs
+J triple counts by order 0..: 1 1 2 3 6 10 15 14 6 1 1 0
+J triple list: 60 graphs
+windows_eq656.g6: sha256 of the sorted list matches expected/lists.sha256
+J_pair.g6: sha256 of the sorted list matches expected/lists.sha256
+host n = 32; 8809 squares; largest |integer| in the file 2^22.7 (limit 2^62)
+window total bound B = 2^72.0 (limit 2^126); local sum bound L = 2^36.5 (limit 2^126)
+OVERFLOW BOUND OK
+claimed windows (all): 168680 of 168680
+score9: host 32, 8809 terms, pools 135/45, mode regrouped, forbidden regular orders 6..6, no K5, ONE orientation (+ pool 2c)
+score9: 168680 windows scored; claimed 168680, negative 168680, maximum total -967513056496; other windows 0, of them >= 0: 0
+order 16: graphs       0; triple-free   0; pool 2c graphs       0
+total graphs 18626, triple-free 24; min L2 37473, min L3 0; pool 2c graphs 42312, min L2c 149848
+PASS: every local inequality holds
+n 32 seed 1: PASS
+mutant (must FAIL): n 32 seed 1: FAIL
+negative control (host order 26, first 20,000 claimed windows): 19209 windows >= 0 (must be > 0)
+CERTIFICATE VERIFIED: every graph on 32 vertices has a K5 or a regular induced subgraph on exactly six vertices

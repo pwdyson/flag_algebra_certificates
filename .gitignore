@@ -1,0 +1,6 @@
+bin/
+work_*/
+check_*.log
+# the certificates (11-91 MB each) are published with the release, not kept in this repository; sha256 in SHA256SUMS
+# (their .claim files are kept)
+certificates/*.txt
