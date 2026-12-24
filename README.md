@@ -38,7 +38,8 @@ You need a 64-bit C compiler with `__int128` (GCC or Clang), GNU make, bash, Pyt
 (https://pallini.di.uniroma1.it/; its programs `geng`, `labelg` and `complg`).
 
 1. **Get the certificates.** They are too large for the repository (403 MB in all), so a clone contains only their claim
-   files. Download the `cert_*.txt` files, or the archive that contains them all, from this repository's Releases page
+   files. Download the `cert_*.txt` files, or the archive that contains them all, from this repository's
+   [Releases page](https://github.com/pwdyson/flag_algebra_certificates/releases)
    and put them in `certificates/`.
 2. **Check the fastest one** (about 5 minutes). It proves N_{>=5} <= 17:
 
