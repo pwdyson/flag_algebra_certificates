@@ -6,7 +6,7 @@ a83e35529b9d679290138656d36d867cc4f9fdfbc149e94e42d74e395b54dd83  ./F_MINUS_T.md
 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986  ./LICENSES/GPL-3.0-or-later.txt
 36d2d16aebc02b71840fde01cbd1a7a365119ce5d5de2918ebca095cddfae55d  ./METHOD.md
 46152f4eb076b98ec4e7b16aaf50881156e4dcebeab46acbc509c31d0dcb93dc  ./Makefile
-f8fd6ddd77819332c1c5bacfe497ba130c16094ea007aff5474a901acd6229da  ./README.md
+63a6e3f9fba3b6edf723659b91ef8e7fbc8e487404e6db29f79e2227127b8493  ./README.md
 8981e0b688c45f8399fff554c9d4eab6267eba475139c8fa8822fffe48d36346  ./REUSE.toml
 7c0eb3b4117d780e49691403f4adaadc15eccaef5fbaffebcb6da9d05a9f944e  ./certificates/cert_eq5_n23.claim
 3da34a547d59a12d29e222dd43483971dd994eb102f1a853184ab4aba675bdeb  ./certificates/cert_eq5_n23.txt
@@ -95,7 +95,7 @@ ea37b287b96ae9ddb6478acc9494d81ea27251c1ab3e2763f080307a737c36ca  ./tests/data/s
 7dae6f75786b17609d0e52cbea219c744ae0001c1579143e244a9e125f674626  ./tests/data/s9_w_ge7.g6
 23558b67af391e0569b894b7bd806cf494de46d8d80f9ecfcb3a8497dd04587c  ./tests/data/w_types.expected
 04fed60eb08866f0fc64b23e1fa3127dfdd0638d3d54820b6d75f84652b8fa30  ./tests/data/w_types.g6
-8f669ea19aa896b72cda6f7407a067de93dd880c8225c2a6513f5c0f99d370ab  ./tests/test_caps.sh
+ecf1122522d304a38f6d93ba11b910fc41965375ba06bae46475cc6782e737d1  ./tests/test_caps.sh
 1629b77c988af3bba3b77dba149b49fc42c64e72dd3e614642cb4c2d690d50d8  ./tests/test_check_all.sh
 ccfbad6054dd1204548e7ab8ea77958e2b86c0dac65a08c04509ebe21b2fad97  ./tests/test_f_minus_t.sh
 93e6a21e9a8a5de60f0993943a168c79e99a7334ee6d6b575aab2c2f977cc7e2  ./tests/test_k5_families.sh

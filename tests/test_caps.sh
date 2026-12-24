@@ -41,7 +41,7 @@ s9 "$T/neg.txt" > /dev/null && no "4d. negative weight accepted" || ok "4d. nega
 "$S" "$F/s9_caps.txt" < "$F/w_types.g6" 2> /dev/null > "$T/two"
 CG9_ONEORIENT=1 "$S" "$F/s9_caps.txt" < "$F/w_types.g6" 2> /dev/null > "$T/one"
 [ "$(wc -l < "$T/one")" -eq "$(wc -l < "$F/w_types.g6")" ] && awk '$3 != 0 {n++} END {exit !n}' "$T/one" \
-  && cmp -s <(awk '{print $1, $3}' "$T/two") <(awk '{print $1, $2}' "$T/one") \
+  && awk '{print $1, $3}' "$T/two" > "$T/two0" && awk '{print $1, $2}' "$T/one" | cmp -s - "$T/two0" \
   && ok "8a. caps in one orientation = the orientation-0 column (nonzero on some window)" || no "8a. caps in one orientation"
 CG9_FAMILY=ge656 "$S" "$F/s9_caps656.txt" < "$F/s9_w_ge656.g6" 2> /dev/null > "$T/g"
 CG9_FAMILY=ge656 "$S" --literal "$F/s9_caps656.txt" < "$F/s9_w_ge656.g6" 2> /dev/null > "$T/gl"
@@ -60,7 +60,7 @@ python3 -I "$D/scripts/bound.py" "$F/s9_caps.txt" | grep -q 'OVERFLOW BOUND OK' 
 if [ -n "$NAUTY" ] && [ -x "$NAUTY/labelg" ] || command -v labelg > /dev/null; then
   printf '1 9 0\ncap 6 17957 5 0\ncap 6 25095 6 0\ncap 6 16417 3 0\n' > "$T/c.txt"
   out=$(NAUTY=$NAUTY bash "$D/scripts/check_caps.sh" "$T/c.txt" "$T/w7")
-  echo "$out" | grep -q '^CAPS OK: 3 cap values hold' && [ "$(echo "$out" | grep -c 'largest A \(5, cap 5\|6, cap 6\|3, cap 3\): PASS')" -eq 3 ] \
+  echo "$out" | grep -q '^CAPS OK: 3 cap values hold' && [ "$(echo "$out" | grep -cE 'largest A (5, cap 5|6, cap 6|3, cap 3): PASS')" -eq 3 ] \
     && ok "7a. check_caps.sh: C6 5, 2K3 6, 3K2 3 hold" || no "7a. check_caps.sh: $out"
   for l in 'cap 6 17957 4 0' 'cap 6 25095 5 0' 'cap 6 16417 2 0'; do
     printf '1 9 0\n%s\n' "$l" > "$T/c1.txt"

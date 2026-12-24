@@ -11,13 +11,13 @@ New results:
 
 - **f(n) - t(n) >= 1 for n = 102, 103, 104 and 105.** These four orders were the gap in the known range, so now
   f(n) > t(n) for every n with 7 <= n <= 204.
-- **f(n) - t(n) >= 2 for 93 <= n <= 101**, where at least 1 was known.
+- **f(n) - t(n) >= 2 for 93 <= n <= 101.** Previously only f(n) - t(n) >= 1 was known for these n.
 
 Here f(n) is the largest k such that every graph on n vertices has a regular induced subgraph on at least k vertices, and
 t(n) is the largest k with R(k,k) <= n, the size of clique or independent set that Ramsey's theorem guarantees. A clique
 or an independent set is regular, so f(n) >= t(n); Erdős [Er1, Er2] asked whether f(n) - t(n) tends to infinity. [FBQ]
 proved f(n) > t(n) for 7 <= n <= 101 and for 106 <= n <= 204. N_{>=7} <= 93 gives f(n) >= 7 for every n >= 93, while
-t(n) = 5 for 93 <= n <= 101 and t(n) <= 6 for n = 102 to 105. `F_MINUS_T.md` has a table of what is proved about f(n),
+t(n) = 5 for 93 <= n <= 101 and t(n) <= 6 for n = 102 to 105. [`F_MINUS_T.md`](F_MINUS_T.md) has a table of what is proved about f(n),
 t(n) and their difference for every n up to 300.
 
 Exactly six vertices:
@@ -169,12 +169,12 @@ random. A certificate gives every such sample an integer score, built so that
   be nonnegative for such a graph; and
 - the total score of **every** nine-vertex graph that G could contain is negative.
 
-Both cannot hold, so G does not exist. The first point is an identity, proved in `METHOD.md`; the second is a finite list
+Both cannot hold, so G does not exist. The first point is an identity, proved in [`METHOD.md`](METHOD.md); the second is a finite list
 of integer computations, 33,156 to 168,680 of them depending on the certificate. `check.sh` does those computations
 exactly. The certificates themselves were found by numerical optimisation and then rounded to integers; how they were
 found plays no part in the proof.
 
-`METHOD.md` has the full argument, how the certificates differ from each other, and the file format in enough detail to
+[`METHOD.md`](METHOD.md) has the full argument, how the certificates differ from each other, and the file format in enough detail to
 write an independent checker.
 
 ## What has to be trusted
@@ -200,8 +200,8 @@ With 4 to 6 processes most certificates take 5 to 15 minutes. `cert_eq7_n165`, `
 
 - `check.sh`, `check_all.sh` -- check one certificate, or all of them.
 - `certificates/` -- a claim file `cert_*.claim` for each of the seventeen certificates; the certificates go here too.
-- `METHOD.md` -- the argument and the file format.
-- `F_MINUS_T.md` -- table of f(n), t(n) and f(n) - t(n) for n <= 300.
+- [`METHOD.md`](METHOD.md) -- the argument and the file format.
+- [`F_MINUS_T.md`](F_MINUS_T.md) -- table of f(n), t(n) and f(n) - t(n) for n <= 300.
 - `src/` -- `score9.c`: exact window scores. `local_check.c`: the local sums. `overlap36.c`: the identity test.
   `noreg6.c`, `regtypes.c`: the window filters. `jenum.c`: the local graphs. `poolext.c`, `geext.c`: the cap values.
 - `scripts/` -- the list generators, the overflow bound and the cap checks.
@@ -234,5 +234,5 @@ Two licences, assigned by path in `REUSE.toml` (REUSE specification, https://reu
 - the programs (`src/`, `scripts/`, `tests/`, `check.sh`, `check_all.sh`, `Makefile`): GNU GPL-3.0-or-later, text in
   `LICENSES/GPL-3.0-or-later.txt` (also `COPYING`);
 - the certificates, expected outputs, checksum lists and this documentation (`certificates/`, `expected/`,
-  `SHA256SUMS`, `README.md`, `METHOD.md`, `F_MINUS_T.md`, `CITATION.cff`, `REUSE.toml`): Creative Commons Attribution 4.0
+  `SHA256SUMS`, `README.md`, [`METHOD.md`](METHOD.md), [`F_MINUS_T.md`](F_MINUS_T.md), `CITATION.cff`, `REUSE.toml`): Creative Commons Attribution 4.0
   International (CC-BY-4.0), text in `LICENSES/CC-BY-4.0.txt`.
