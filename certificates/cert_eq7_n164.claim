@@ -1,0 +1,5 @@
+family eq7
+windows all
+deg none
+sha256 4d561116a1084a1942b2cd96f113be24d29ac933407af321062e0cc5417c4454
+statement every graph on 164 vertices has a regular induced subgraph on exactly seven vertices

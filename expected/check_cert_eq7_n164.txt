@@ -1,15 +1,15 @@
 claim: family eq7, windows all, deg none
-host order n = 165
+host order n = 164
 windows before the complement reduction: 269646
 window classes (isomorphism and complementation): 134841
 family eq7: squares only, no local list J
 windows_eq7.g6: sha256 of the sorted list matches expected/lists.sha256
-host n = 165; 4840 squares, 13 cap lines; largest |integer| in the file 2^59.2 (limit 2^62)
-window total bound B = 2^94.7 (limit 2^126); local sum bound L = 2^0.0 (limit 2^126)
+host n = 164; 4837 squares, 13 cap lines; largest |integer| in the file 2^59.3 (limit 2^62)
+window total bound B = 2^94.6 (limit 2^126); local sum bound L = 2^0.0 (limit 2^126)
 OVERFLOW BOUND OK
 claimed windows (all): 134841 of 134841
-score9: host 165, 4840 terms, pools 135/45, mode regrouped, forbidden regular orders 7..7, no local terms
-score9: 134841 windows scored; claimed 134841, negative 134841, maximum total -289208440601793740; other windows 0, of them >= 0: 0
+score9: host 164, 4837 terms, pools 135/45, mode regrouped, forbidden regular orders 7..7, no local terms
+score9: 134841 windows scored; claimed 134841, negative 134841, maximum total -18980264807021612; other windows 0, of them >= 0: 0
 pool lines: 2, every weight 0 (squares only; no local inequalities to check)
 RESULT cap k 4 mask 0: alpha 4, induced C4 no, R(7,3) - 1 = 22, cap 22: PASS
 RESULT cap k 4 mask 45: alpha 2, induced C4 yes, R(3,5) - 1 = 13, cap 13: PASS
@@ -25,7 +25,7 @@ RESULT cap k 6 mask 1099: alpha 5, induced C4 no, R(7,2) - 1 = 6, cap 6: PASS
 RESULT cap k 6 mask 7672: alpha 3, induced C4 yes, R(3,4) - 1 = 8, cap 8: PASS
 RESULT cap k 6 mask 16429: alpha 3, induced C4 yes, R(3,4) - 1 = 8, cap 8: PASS
 CAPS OK: 13 cap values hold
-n 165 seed 1: PASS
-mutant (must FAIL): n 165 seed 1: FAIL
-negative control (host order 70, first 20,000 claimed windows): 17328 windows >= 0 (must be > 0)
-CERTIFICATE VERIFIED: every graph on 165 vertices has a regular induced subgraph on exactly seven vertices
+n 164 seed 1: PASS
+mutant (must FAIL): n 164 seed 1: FAIL
+negative control (host order 70, first 20,000 claimed windows): 17363 windows >= 0 (must be > 0)
+CERTIFICATE VERIFIED: every graph on 164 vertices has a regular induced subgraph on exactly seven vertices

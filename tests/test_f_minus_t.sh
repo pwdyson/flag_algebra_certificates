@@ -12,7 +12,7 @@ import glob, os, re, sys
 table, certs = sys.argv[1], sys.argv[2]
 # lowest and highest possible value of R(k,k) (k = 1..8) and of N_{>=k} (k = 1..8); None = no bound used
 R = {1: (1, 1), 2: (2, 2), 3: (6, 6), 4: (18, 18), 5: (43, 46), 6: (102, 160), 7: (205, 492), 8: (282, None)}
-N = {1: (1, 1), 2: (2, 2), 3: (5, 5), 4: (7, 7), 5: (17, 17), 6: (21, 29), 7: (30, 93), 8: (None, None)}
+N = {1: (1, 1), 2: (2, 2), 3: (5, 5), 4: (7, 7), 5: (17, 17), 6: (21, 29), 7: (30, 92), 8: (None, None)}
 bad = []
 for k in (5, 7):
     hosts = [int(re.search(r'_n(\d+)\.claim$', f).group(1)) for f in glob.glob(os.path.join(certs, f'cert_ge{k}_n*.claim'))]
@@ -66,7 +66,7 @@ NF=0
 ok() { if [ "$2" = "$3" ]; then echo "PASS: $1"; else echo "FAIL: $1 (exit $3, want $2)"; NF=$((NF + 1)); fi; }
 python3 -I "$T/t.py" "$D/F_MINUS_T.md" "$D/certificates"; ok "the table is the one the bounds give" 0 $?
 i=0
-for e in 's/^| 46-92 | 5 /| 46-92 | 6 /' 's/^| 46-92 /| 46-93 /' 's/^| 30-42 | 4 | >= 6 | >= 2 /| 30-42 | 4 | >= 6 | >= 1 /'; do
+for e in 's/^| 46-91 | 5 /| 46-91 | 6 /' 's/^| 46-91 /| 46-92 /' 's/^| 30-42 | 4 | >= 6 | >= 2 /| 30-42 | 4 | >= 6 | >= 1 /'; do
   i=$((i + 1)); sed -e "$e" "$D/F_MINUS_T.md" > "$T/m$i.md"
   cmp -s "$T/m$i.md" "$D/F_MINUS_T.md" && { echo "FAIL: change $i does not apply"; NF=$((NF + 1)); }
   python3 -I "$T/t.py" "$T/m$i.md" "$D/certificates" > /dev/null; ok "changed table $i is refused" 1 $?
