@@ -1,7 +1,7 @@
 # Method and file format
 
 The proof behind the certificates, how the certificates differ from each other, and the file format in enough detail to
-write an independent checker. Results, quick start and references ([E], [FBQ], ..) are in `README.md`. The N_6 <= 36
+write an independent checker. Results, quick start and references ([E], [FBQ], ..) are in `README.md`. The N<sub>6</sub> ≤ 36
 certificate, `cert_eq6_n36`, is the running example.
 
 ## The argument
@@ -55,10 +55,10 @@ The check therefore consists of:
 The other sixteen certificates use the same argument with six changes, each recorded in the claim file and checked
 by `check.sh`:
 
-1. **The family.** For N_{>=6} (`family ge6`) the windows are the graphs on 9 vertices with no regular induced
+1. **The family.** For N<sub>≥6</sub> (`family ge6`) the windows are the graphs on 9 vertices with no regular induced
    subgraph on 6, 7, 8 or 9 vertices (`bin/regtypes filter 6 9`): 188,560 graphs, 94,293 classes. A graph with no
    regular induced subgraph on six or more vertices has none on exactly six, so the local list J and its inequalities
-   are the same as for N_6, and so is everything else.
+   are the same as for N<sub>6</sub>, and so is everything else.
 2. **A degree line** `deg a b L` (L >= 0, a + b = n - 1). If every degree of G lies in [a, b], then
    sum_v (deg v - a)(b - deg v) >= 0, so this sum may be added to the expected score. Per ordered sample it is the term
    L [ (a + b - 1)(n - 1) A(v_1, v_2) - (n - 1)(n - 2) A(v_1, v_2) A(v_1, v_3) - a b ] (A = adjacency), whose sum over
@@ -72,7 +72,7 @@ by `check.sh`:
    induced subgraph, none of its 9-vertex induced subgraphs would have one, and the argument goes through; so every
    G on n vertices contains one. `bin/regtypes classify` counts the regular induced 7-, 8- and 9-vertex subgraphs of
    each window and sorts the 7-vertex ones by type (2-regular: C7 or K3+C4; 4-regular: their complements).
-4. **One orientation** (`family eq656`, for N_6(5,6)). The graphs with no regular induced six and no K5 are not closed
+4. **One orientation** (`family eq656`, for N<sub>6</sub>(5,6)). The graphs with no regular induced six and no K5 are not closed
    under complements, so G is not replaced by its complement at random: the score is taken on G as it is, and the
    windows are listed up to isomorphism only (`bin/regtypes filter 6 6 5`: 168,680 graphs). Two things change:
    - Each of the 34 graphs on five vertices has its own block of pair squares (with the complement step, a root graph
@@ -82,14 +82,14 @@ by `check.sh`:
      induced C4, no K5 and no regular induced six, and, because G has no K5, no independent 5-set. For the first
      pool, J now also has no K4 (with a root: K5). So both local lists are parts of the same list of 574,333 graphs:
      those with no K4, and those with no independent 5-set; `local_check` picks them out.
-5. **Squares only** (`family ge5`, `eq5`, for N_{>=5} and N_5). The windows are the graphs on 9 vertices with no
+5. **Squares only** (`family ge5`, `eq5`, for N<sub>≥5</sub> and N<sub>5</sub>). The windows are the graphs on 9 vertices with no
    regular induced subgraph on 5..9 vertices (`bin/regtypes filter 5 9`: 66,308 graphs, 33,156 classes) or on
    exactly 5 (`bin/regtypes filter 5 5`: 94,893 graphs, 47,449 classes); the graph counts agree with the table of
    [DM26]. The common neighbourhood J of two non-adjacent vertices may now contain an induced C4, so the local list and
    its types are not those above. These certificates use no local terms: every pool weight is 0, which `check.sh`
    checks (and `score9` refuses a nonzero pool weight for these families), so there is no local list to build and
    no local inequality to check. The rest of the argument is unchanged.
-6. **Caps** (`family ge7`, for N_{>=7}; squares only as in 5, windows `bin/regtypes filter 7 9`: 268,920 graphs,
+6. **Caps** (`family ge7`, for N<sub>≥7</sub>; squares only as in 5, windows `bin/regtypes filter 7 9`: 268,920 graphs,
    134,476 classes). A cap line `cap k mask B ...` names a graph S on k vertices and a number B such that in every
    graph G with no regular induced subgraph on seven or more vertices, at most B vertices are adjacent to none of the
    vertices of an induced copy of S. For each copy of S and each choice of 8 - k further vertices R', with P the set
@@ -103,12 +103,12 @@ by `check.sh`:
    `check.sh`; `src/poolext.c` gives why one vertex at a time reaches every A). For `cert_ge7_n91`: S = K3, K4, C4, C5, C6, 2K3, 3K2 with B = 15, 11, 8, 8, 5, 6, 3; each value is attained, and the first two are Theorem 1.3 of
    [FBQ]. The search for the triangle lists about 84 million graphs A (orders 1 to 15) and takes about 45 minutes.
    Two other families use caps:
-   - `family eq7` (N_7; windows `bin/regtypes filter 7 7`: 269,646 graphs, 134,841 classes). The values B follow from
+   - `family eq7` (N<sub>7</sub>; windows `bin/regtypes filter 7 7`: 269,646 graphs, 134,841 classes). The values B follow from
      Ramsey numbers (`scripts/caps_ramsey.py`). An independent set of A and one of S together are independent, so
      A has no independent set on 7 - alpha(S) vertices (alpha = the largest independent set); A has no K7; and if S
      contains an induced C4, A has no triangle, because K3+C4 is regular on 7 vertices. So
      B = R(w, 7 - alpha(S)) - 1, with w = 3 if S contains an induced C4 and w = 7 otherwise.
-   - `family ge656` (N_{>=6}(5,6); one orientation as in 4, squares only, windows `bin/regtypes filter 6 9 5`: 165,591
+   - `family ge656` (N<sub>≥6</sub>(5,6); one orientation as in 4, squares only, windows `bin/regtypes filter 6 9 5`: 165,591
      graphs up to isomorphism). The cap terms count in the one orientation only. The values B are checked as for ge7,
      with `bin/geext` in place of `bin/poolext`: it tries every neighbourhood of the new vertex. Some of the 31 values
      are one larger than the largest A found, which is allowed.
@@ -146,9 +146,9 @@ one line with the sums of the weights; two of those sums are above 2^62, the lim
 
 The negative control of `check.sh` removes the degree line when there is one (some window must then be >= 0), and
 otherwise the rooted3 squares. For `cert_eq656_n32` it scores the same certificate with n = 26 instead of 32: graphs
-on 26 vertices with no K5 and no regular induced six exist (N_6(5,6) = 27), so some window must be >= 0. Likewise
+on 26 vertices with no K5 and no regular induced six exist (N<sub>6</sub>(5,6) = 27), so some window must be >= 0. Likewise
 `cert_ge5_n17` is scored with n = 16 and `cert_eq5_n23` with n = 20, orders at which such graphs exist [DM26],
-and `cert_ge656_n29` with n = 19 (N_{>=6}(5,6) = 20 [D26]).
+and `cert_ge656_n29` with n = 19 (N<sub>≥6</sub>(5,6) = 20 [D26]).
 `cert_ge7_n91` is scored with n = 29 and `cert_eq7_n163` with n = 70, where such graphs exist too [DM26]. `cert_eq6_n36` has only pair squares and is scored
 with n = 27, an order at which graphs with no regular induced six exist [DM26].
 

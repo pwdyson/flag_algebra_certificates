@@ -48,10 +48,10 @@ for n in sorted(seen):
     t = nums(c[1]); f = nums(c[2]); d = nums(c[3])
     if t != list(range(tl, th + 1)):
         bad.append(f'n = {n}: t(n) "{c[1]}", rebuilt {tl}..{th}')
-    f_ok = f == list(range(fl, fh + 1)) if fh is not None else (c[2].startswith('>=') and f[0] == fl)
+    f_ok = f == list(range(fl, fh + 1)) if fh is not None else (c[2].startswith('≥') and f[0] == fl)
     if not f_ok:
         bad.append(f'n = {n}: f(n) "{c[2]}", rebuilt {fl}..{fh}')
-    d_ok = d == list(range(dl, dh + 1)) if dh is not None else (c[3].startswith('>=') and d == [dl])
+    d_ok = d == list(range(dl, dh + 1)) if dh is not None else (c[3].startswith('≥') and d == [dl])
     if not d_ok:
         bad.append(f'n = {n}: difference "{c[3]}", rebuilt {dl}..{dh}')
     if want(n) != prev:
@@ -66,7 +66,7 @@ NF=0
 ok() { if [ "$2" = "$3" ]; then echo "PASS: $1"; else echo "FAIL: $1 (exit $3, want $2)"; NF=$((NF + 1)); fi; }
 python3 -I "$T/t.py" "$D/F_MINUS_T.md" "$D/certificates"; ok "the table is the one the bounds give" 0 $?
 i=0
-for e in 's/^| 46-90 | 5 /| 46-90 | 6 /' 's/^| 46-90 /| 46-91 /' 's/^| 30-42 | 4 | >= 6 | >= 2 /| 30-42 | 4 | >= 6 | >= 1 /'; do
+for e in 's/^| 46-90 | 5 /| 46-90 | 6 /' 's/^| 46-90 /| 46-91 /' 's/^| 30-42 | 4 | ≥ 6 | ≥ 2 /| 30-42 | 4 | ≥ 6 | ≥ 1 /'; do
   i=$((i + 1)); sed -e "$e" "$D/F_MINUS_T.md" > "$T/m$i.md"
   cmp -s "$T/m$i.md" "$D/F_MINUS_T.md" && { echo "FAIL: change $i does not apply"; NF=$((NF + 1)); }
   python3 -I "$T/t.py" "$T/m$i.md" "$D/certificates" > /dev/null; ok "changed table $i is refused" 1 $?
