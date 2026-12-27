@@ -100,7 +100,7 @@ by `check.sh`:
    3.2], here with nine-vertex windows. The values B are a lemma outside the score:
    the graph A spanned by those vertices makes S + A (disjoint union) a graph of the family, and `bin/poolext` lists
    every such A, one vertex at a time and up to isomorphism, until none is left (`scripts/check_caps.sh`, run by
-   `check.sh`; `src/poolext.c` gives why one vertex at a time reaches every A). For `cert_ge7_n92`: S = K3, K4, C4, C5, C6, 2K3, 3K2 with B = 15, 11, 8, 8, 5, 6, 3; each value is attained, and the first two are Theorem 1.3 of
+   `check.sh`; `src/poolext.c` gives why one vertex at a time reaches every A). For `cert_ge7_n91`: S = K3, K4, C4, C5, C6, 2K3, 3K2 with B = 15, 11, 8, 8, 5, 6, 3; each value is attained, and the first two are Theorem 1.3 of
    [FBQ]. The search for the triangle lists about 84 million graphs A (orders 1 to 15) and takes about 45 minutes.
    Two other families use caps:
    - `family eq7` (N_7; windows `bin/regtypes filter 7 7`: 269,646 graphs, 134,841 classes). The values B follow from
@@ -116,6 +116,10 @@ by `check.sh`:
 They also use two more kinds of squares, both read by `score9` (encoding below): `shape4` (no roots, 4-vertex tails,
 11 types) and `tails` with one root and 4-vertex tails (90 types). `cert_eq656_n32` writes its rooted triples as
 `tails` with two roots, once for non-adjacent roots (the same as `rooted3`) and once for adjacent roots.
+
+The two certificates for seven vertices also use `links` squares: seven roots and a single tail vertex, whose value
+depends only on which of the roots it is adjacent to. There is one block of these for each graph on seven vertices, up to
+complement, that can occur on the roots: 519 of the 522. The other three are K7, C7 and K3+C4, which are regular.
 
 | certificate | windows (claimed / all) | square lines: pair, rooted3, shape4, tails | degree line |
 |---|---|---|---|
@@ -134,15 +138,18 @@ They also use two more kinds of squares, both read by `score9` (encoding below):
 | `cert_ge5_n17` | 33,156 / 33,156 | 2,048, 32, 8, 32 | -- |
 | `cert_eq5_n23` | 47,449 / 47,449 | 2,048, 32, 8, 32 | -- |
 | `cert_ge656_n29` | 165,591 / 165,591 | 8,704, 64 (32 + 32), 10, 32; and 31 cap lines | -- |
-| `cert_ge7_n92` | 134,476 / 134,476 | 3,522 (3,502 on five roots, 20 on four), 32, 6, 0; and 7 cap lines | -- |
-| `cert_eq7_n164` | 134,841 / 134,841 | 4,797 (4,608 on five roots, 189 on four), 32, 8, 0; and 13 cap lines | -- |
+| `cert_ge7_n91` | 134,476 / 134,476 | 2,115 (2,114 on five roots, 1 on four), 32, 6, 0; 4,152 `links`; and 8 cap lines for 7 graphs S | -- |
+| `cert_eq7_n163` | 134,841 / 134,841 | 4,795 (4,608 on five roots, 187 on four), 32, 8, 0; 4,152 `links`; and 14 cap lines for 13 graphs S | -- |
+
+In each of these two certificates one graph S has two cap lines. The terms of both lines are added, so this is the same as
+one line with the sums of the weights; two of those sums are above 2^62, the limit for a single entry (see "File" below).
 
 The negative control of `check.sh` removes the degree line when there is one (some window must then be >= 0), and
 otherwise the rooted3 squares. For `cert_eq656_n32` it scores the same certificate with n = 26 instead of 32: graphs
 on 26 vertices with no K5 and no regular induced six exist (N_6(5,6) = 27), so some window must be >= 0. Likewise
 `cert_ge5_n17` is scored with n = 16 and `cert_eq5_n23` with n = 20, orders at which such graphs exist [DM26],
 and `cert_ge656_n29` with n = 19 (N_{>=6}(5,6) = 20 [D26]).
-`cert_ge7_n92` is scored with n = 29 and `cert_eq7_n164` with n = 70, where such graphs exist too [DM26]. `cert_eq6_n36` has only pair squares and is scored
+`cert_ge7_n91` is scored with n = 29 and `cert_eq7_n163` with n = 70, where such graphs exist too [DM26]. `cert_eq6_n36` has only pair squares and is scored
 with n = 27, an order at which graphs with no regular induced six exist [DM26].
 
 ## Encoding (enough to write an independent checker)
@@ -169,10 +176,10 @@ f(X) = q[index(X)] with the index of the k-set X, given the roots, defined per f
 | `rooted3` | 2, 3 | 120 | the roots must be non-adjacent (mask 0). Label the 5 vertices root 0 = 0, root 1 = 1, and X as 2, 3, 4 in the order that makes the mask smallest (over the 6 orders of X). The 120 distinct masks so obtained, over all graphs on 5 vertices with 0 and 1 non-adjacent, sorted increasingly; the index is the position in that list |
 | `tails` | r, k (r + k <= 6, r + 2k <= 9) | the number of types | with the roots labelled 0..r-1 in order and X labelled r..r+k-1 in the order that makes the mask of the (r+k)-vertex graph smallest (over the k! orders of X), the index is the position of that least mask in the increasing list of all such least masks whose root part is `mask`. The other certificates use r = 1, k = 4 (mask 0, 90 types); `cert_eq656_n32` also r = 2, k = 3 with mask 0 and mask 1 (120 types each) |
 | `shape4` | 0, 4 | 11 | the `tails` rule with r = 0, k = 4: the 11 graphs on 4 vertices by least mask, increasing |
+| `links` | 7, 1 | 128 | for X = {x}: the sum of 2^i over the roots i adjacent to x |
 
-(`rooted3` is the `tails` rule with r = 2, k = 3, mask 0. `score9` also reads `links` (7 roots, one tail), which
-earlier certificates and Engøy's use; none of these certificates has them. Pair squares on 4 roots, also in Engøy's
-certificate, occur here only in the certificates for seven vertices.)
+(`rooted3` is the `tails` rule with r = 2, k = 3, mask 0. `links` squares and pair squares on 4 roots, both also in
+Engøy's certificate, occur here only in the certificates for seven vertices.)
 
 **Degree line** `deg a b L` (at most one; a + b = n - 1, L >= 0): for every ordering it adds, in each orientation,
 L [ (a + b - 1)(n - 1) A(v_1, v_2) - (n - 1)(n - 2) A(v_1, v_2) A(v_1, v_3) - a b ], A = adjacency in that
@@ -191,7 +198,7 @@ R = v_1..v_8 and P = the vertices adjacent to none of v_1..v_k; the score gains,
 `ge656`, in the one orientation scored), w [B - |P n R| - (n - 8) [v_9 in P]], where w is the weight of the type of R: the class of R's 28-bit mask under
 relabelling v_1..v_k by an automorphism of S and permuting v_{k+1}..v_8. Each `rmask` (a 28-bit mask of a graph on
 8 vertices whose first k vertices induce `mask`) names its class; a class not listed has weight 0, and a class may
-be listed only once.
+be listed only once in a line. Two lines may have the same S; the terms of all cap lines are added.
 
 **Second local pool** `poolc 2 135 w'_0 .. w'_134` (family `eq656` only). When v_1 and v_2 are adjacent, the score gains
 sum_{k=0..6} C(n-2, k) [A_k is inside J'] w'[type'(A_k)], where A_k = {v_3, .., v_{k+2}}, J' = the common non-neighbours
