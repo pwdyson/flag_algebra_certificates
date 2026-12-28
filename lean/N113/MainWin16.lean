@@ -1,0 +1,74 @@
+import N113.MainEval
+
+/-! Kernel checks written by `gen/mainwin.py`: windows have a negative score. -/
+
+namespace N113.Main
+
+set_option maxRecDepth 100000
+
+theorem win_4080 : checkFrom 4080 4 = true := by decide +kernel
+theorem win_4084 : checkFrom 4084 4 = true := by decide +kernel
+theorem win_4088 : checkFrom 4088 4 = true := by decide +kernel
+theorem win_4092 : checkFrom 4092 4 = true := by decide +kernel
+theorem win_4096 : checkFrom 4096 4 = true := by decide +kernel
+theorem win_4100 : checkFrom 4100 4 = true := by decide +kernel
+theorem win_4104 : checkFrom 4104 4 = true := by decide +kernel
+theorem win_4108 : checkFrom 4108 4 = true := by decide +kernel
+theorem win_4112 : checkFrom 4112 4 = true := by decide +kernel
+theorem win_4116 : checkFrom 4116 4 = true := by decide +kernel
+theorem win_4120 : checkFrom 4120 4 = true := by decide +kernel
+theorem win_4124 : checkFrom 4124 4 = true := by decide +kernel
+theorem win_4128 : checkFrom 4128 4 = true := by decide +kernel
+theorem win_4132 : checkFrom 4132 4 = true := by decide +kernel
+theorem win_4136 : checkFrom 4136 4 = true := by decide +kernel
+theorem win_4140 : checkFrom 4140 4 = true := by decide +kernel
+theorem win_4144 : checkFrom 4144 4 = true := by decide +kernel
+theorem win_4148 : checkFrom 4148 4 = true := by decide +kernel
+theorem win_4152 : checkFrom 4152 4 = true := by decide +kernel
+theorem win_4156 : checkFrom 4156 4 = true := by decide +kernel
+theorem win_4160 : checkFrom 4160 4 = true := by decide +kernel
+theorem win_4164 : checkFrom 4164 4 = true := by decide +kernel
+theorem win_4168 : checkFrom 4168 4 = true := by decide +kernel
+theorem win_4172 : checkFrom 4172 4 = true := by decide +kernel
+theorem win_4176 : checkFrom 4176 4 = true := by decide +kernel
+theorem win_4180 : checkFrom 4180 4 = true := by decide +kernel
+theorem win_4184 : checkFrom 4184 4 = true := by decide +kernel
+theorem win_4188 : checkFrom 4188 4 = true := by decide +kernel
+theorem win_4192 : checkFrom 4192 4 = true := by decide +kernel
+theorem win_4196 : checkFrom 4196 4 = true := by decide +kernel
+theorem win_4200 : checkFrom 4200 4 = true := by decide +kernel
+theorem win_4204 : checkFrom 4204 4 = true := by decide +kernel
+theorem win_4208 : checkFrom 4208 4 = true := by decide +kernel
+theorem win_4212 : checkFrom 4212 4 = true := by decide +kernel
+theorem win_4216 : checkFrom 4216 4 = true := by decide +kernel
+theorem win_4220 : checkFrom 4220 4 = true := by decide +kernel
+theorem win_4224 : checkFrom 4224 4 = true := by decide +kernel
+theorem win_4228 : checkFrom 4228 4 = true := by decide +kernel
+theorem win_4232 : checkFrom 4232 4 = true := by decide +kernel
+theorem win_4236 : checkFrom 4236 4 = true := by decide +kernel
+theorem win_4240 : checkFrom 4240 4 = true := by decide +kernel
+theorem win_4244 : checkFrom 4244 4 = true := by decide +kernel
+theorem win_4248 : checkFrom 4248 4 = true := by decide +kernel
+theorem win_4252 : checkFrom 4252 4 = true := by decide +kernel
+theorem win_4256 : checkFrom 4256 4 = true := by decide +kernel
+theorem win_4260 : checkFrom 4260 4 = true := by decide +kernel
+theorem win_4264 : checkFrom 4264 4 = true := by decide +kernel
+theorem win_4268 : checkFrom 4268 4 = true := by decide +kernel
+theorem win_4272 : checkFrom 4272 4 = true := by decide +kernel
+theorem win_4276 : checkFrom 4276 4 = true := by decide +kernel
+theorem win_4280 : checkFrom 4280 4 = true := by decide +kernel
+theorem win_4284 : checkFrom 4284 4 = true := by decide +kernel
+theorem win_4288 : checkFrom 4288 4 = true := by decide +kernel
+theorem win_4292 : checkFrom 4292 4 = true := by decide +kernel
+theorem win_4296 : checkFrom 4296 4 = true := by decide +kernel
+theorem win_4300 : checkFrom 4300 4 = true := by decide +kernel
+theorem win_4304 : checkFrom 4304 4 = true := by decide +kernel
+theorem win_4308 : checkFrom 4308 4 = true := by decide +kernel
+theorem win_4312 : checkFrom 4312 4 = true := by decide +kernel
+theorem win_4316 : checkFrom 4316 4 = true := by decide +kernel
+theorem win_4320 : checkFrom 4320 4 = true := by decide +kernel
+theorem win_4324 : checkFrom 4324 4 = true := by decide +kernel
+theorem win_4328 : checkFrom 4328 4 = true := by decide +kernel
+theorem win_4332 : checkFrom 4332 3 = true := by decide +kernel
+
+end N113.Main

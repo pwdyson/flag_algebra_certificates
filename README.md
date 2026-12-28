@@ -32,6 +32,17 @@ Exactly six vertices:
 Five vertices: **N<sub>≥5</sub> ≤ 17**, which confirms, by a different method, the upper bound in Dyson and McKay's exact value
 N<sub>≥5</sub> = 17 [DM26]; theirs was an exhaustive computer search.
 
+**Proved in Lean.** The folder [`lean/`](lean/README.md) has complete proofs of the bounds below: Lean's kernel does all the arithmetic and also
+checks that no graph is missing. Except for N<sub>≥5</sub> and N<sub>5</sub> they are weaker than the bounds of the certificates, which are too large for Lean:
+
+| | N<sub>≥5</sub> | N<sub>5</sub> | N<sub>≥6</sub> | N<sub>6</sub> | N<sub>≥7</sub> | N<sub>7</sub> |
+|---|---|---|---|---|---|---|
+| proved in Lean | = 17 | ≤ 23 | ≤ 33 | ≤ 39 | ≤ 113 | ≤ 400 |
+| certificate alone | ≤ 17 | ≤ 23 | ≤ 32 | ≤ 36 | ≤ 91 | ≤ 163 |
+
+The bounds in the row "proved in Lean" are proved entirely in Lean, with nothing left to other programs. The stronger bounds in the row
+"certificate alone" are not: for them Lean proves that the method is correct, and `check.sh` does the numerical checks.
+
 ## Quick start
 
 You need a 64-bit C compiler with `__int128` (GCC or Clang), GNU make, bash, Python 3, `sha256sum` or `shasum`, and nauty
@@ -65,8 +76,8 @@ All graphs are simple, and "a regular induced k" is short for a regular induced 
 
 - N<sub>≥k</sub>: the smallest order n at which no graph can avoid having a regular induced subgraph of order k or more.
 - N<sub>k</sub>: the same for a regular induced subgraph of order exactly k.
-- N<sub>≥6</sub>(5,6) and N<sub>6</sub>(5,6): the same for k = 6, but only for graphs in which K5 is absent: the smallest order n at which
-  every graph with no K5 has a regular induced subgraph on at least six, or exactly six, vertices.
+- N<sub>≥6</sub>(5,6) and N<sub>6</sub>(5,6): the same for k = 6, but only for graphs in which K<sub>5</sub> is absent: the smallest order n at which
+  every graph with no K<sub>5</sub> has a regular induced subgraph on at least six, or exactly six, vertices.
 
 ## History
 
@@ -127,14 +138,14 @@ alone. None improves N<sub>≥6</sub> ≤ 29 [D26]; they show how far the certif
 | certificate | n | result |
 |---|---|---|
 | `cert_eq6_n36` | 36 | **N<sub>6</sub> ≤ 36**: the bound of Engøy [E], by a new, independent certificate with fewer and different square blocks (compared below the table) |
-| `cert_eq6_n35_noK3C4` | 35 | every graph on 35 vertices with no regular induced six contains K3+C4 (a triangle and a 4-cycle, disjoint) or its complement as an induced subgraph. Equivalently: a proof that such a graph cannot contain K3+C4 or its complement would give N<sub>6</sub> ≤ 35 |
-| `cert_eq6_n35_noC7` | 35 | every graph on 35 vertices with no regular induced six contains C7 (the 7-cycle) or its complement as an induced subgraph. Equivalently: a proof that such a graph cannot contain C7 or its complement would give N<sub>6</sub> ≤ 35 |
+| `cert_eq6_n35_noK3C4` | 35 | every graph on 35 vertices with no regular induced six contains K<sub>3</sub>+C<sub>4</sub> (a triangle and a 4-cycle, disjoint) or its complement as an induced subgraph. Equivalently: a proof that such a graph cannot contain K<sub>3</sub>+C<sub>4</sub> or its complement would give N<sub>6</sub> ≤ 35 |
+| `cert_eq6_n35_noC7` | 35 | every graph on 35 vertices with no regular induced six contains C<sub>7</sub> (the 7-cycle) or its complement as an induced subgraph. Equivalently: a proof that such a graph cannot contain C<sub>7</sub> or its complement would give N<sub>6</sub> ≤ 35 |
 | `cert_eq6_n35_no8` | 35 | every graph on 35 vertices with no regular induced six contains a regular induced subgraph on 8 vertices. Equivalently: a proof that such a graph cannot contain a regular induced subgraph on 8 vertices would give N<sub>6</sub> ≤ 35 |
 | `cert_eq6_n35_deg15_19` | 35 | every graph on 35 vertices with no regular induced six requires a vertex of degree outside [15, 19]. Equivalently: a proof that all degrees of such a graph lie in [15, 19] would give N<sub>6</sub> ≤ 35 |
 | `cert_eq6_n34_deg14_19` | 34 | every graph on 34 vertices with no regular induced six requires a vertex of degree outside [14, 19]. The computation in progress mentioned at the top should show that every degree of such a graph on n vertices, 28 ≤ n ≤ 35, lies in [n - 20, 19], which is [14, 19] at 34; this certificate would then give **N<sub>6</sub> ≤ 34** |
 | `cert_eq6_n33_deg14_18` | 33 | every graph on 33 vertices with no regular induced six requires a vertex of degree outside [14, 18]. The computation above gives [13, 19] at 33; N<sub>6</sub> ≤ 33 would also need degree 19 (equivalently 13, by complementing) excluded |
 
-So every graph on 35 vertices with no regular induced six contains induced copies of K3+C4-type, C7-type and regular
+So every graph on 35 vertices with no regular induced six contains induced copies of K<sub>3</sub>+C<sub>4</sub>-type, C<sub>7</sub>-type and regular
 8-vertex subgraphs, and requires a vertex of degree outside [15, 19]; excluding any one of these four would prove
 N<sub>6</sub> ≤ 35.
 
@@ -149,17 +160,17 @@ computer search. These certificates test how close the method comes when the ans
 | `cert_ge5_n17` | 17 | **N<sub>≥5</sub> ≤ 17**: every graph on 17 vertices has a regular induced subgraph on at least five vertices. This is the exact value [DM26], reached by squares alone |
 | `cert_eq5_n23` | 23 | **N<sub>5</sub> ≤ 23**: every graph on 23 vertices has a regular induced subgraph on exactly five vertices. Two above the exact value 21 [DM26] |
 
-**At least six, in graphs with no K5 (N<sub>≥6</sub>(5,6)).** Known: N<sub>≥6</sub>(5,6) = 20 [D26], by exhaustive computer search.
+**At least six, in graphs with no K<sub>5</sub> (N<sub>≥6</sub>(5,6)).** Known: N<sub>≥6</sub>(5,6) = 20 [D26], by exhaustive computer search.
 
 | certificate | n | result |
 |---|---|---|
-| `cert_ge656_n29` | 29 | **N<sub>≥6</sub>(5,6) ≤ 29**: every graph on 29 vertices with no K5 has a regular induced subgraph on at least six vertices. This shows how far the certificate method reaches here: it proves 29, not the exact value 20. It has 31 cap lines, whose values `check.sh` recomputes from scratch |
+| `cert_ge656_n29` | 29 | **N<sub>≥6</sub>(5,6) ≤ 29**: every graph on 29 vertices with no K<sub>5</sub> has a regular induced subgraph on at least six vertices. This shows how far the certificate method reaches here: it proves 29, not the exact value 20. It has 31 cap lines, whose values `check.sh` recomputes from scratch |
 
-**Exactly six, in graphs with no K5 (N<sub>6</sub>(5,6)).** Known: N<sub>6</sub>(5,6) = 27 [D26], by exhaustive computer search.
+**Exactly six, in graphs with no K<sub>5</sub> (N<sub>6</sub>(5,6)).** Known: N<sub>6</sub>(5,6) = 27 [D26], by exhaustive computer search.
 
 | certificate | n | result |
 |---|---|---|
-| `cert_eq656_n32` | 32 | **N<sub>6</sub>(5,6) ≤ 32**: every graph on 32 vertices with no K5 has a regular induced subgraph on exactly six vertices. This shows how far the certificate method reaches here: it proves 32, not the exact value 27 |
+| `cert_eq656_n32` | 32 | **N<sub>6</sub>(5,6) ≤ 32**: every graph on 32 vertices with no K<sub>5</sub> has a regular induced subgraph on exactly six vertices. This shows how far the certificate method reaches here: it proves 32, not the exact value 27 |
 
 ## How the proof works
 
@@ -208,7 +219,51 @@ With 4 to 6 processes most certificates take 5 to 15 minutes. `cert_eq7_n163`, `
 - `scripts/` -- the list generators, the overflow bound and the cap checks.
 - `expected/` -- the expected output of each check (without times), and the SHA-256 of the sorted lists.
 - `tests/` -- regression tests of the programs: `for t in tests/test_*.sh; do bash "$t"; done`.
-- `SHA256SUMS` -- the SHA-256 of every file, the certificates included.
+- [`lean/`](lean/README.md) -- the Lean proofs: what each one proves and how to build it. Not needed for `check.sh`.
+- `SHA256SUMS` -- the SHA-256 of every file outside `lean/`, the certificates included.
+
+## Who did what
+
+This is an outline with examples, not a complete list. Much of the work was done in many small steps, back and forth,
+and is not itemised here.
+
+**Earlier work by others.** The method is flag algebras (Razborov [R]), as applied to this problem by Freitas Ramos,
+Barros Hulak and de Queiroz [FBQ], and extended to nine-vertex windows by Engøy [E].
+
+**Paul Dyson** directed the project: he chose the problems and target bounds, decided which approaches to pursue or
+drop, ran the large GPU searches, and decided what to publish. He also chose what to prove completely in Lean, including
+N<sub>≥5</sub> = 17 and a bound for N<sub>7</sub>. Examples of his mathematical contributions:
+
+- the observation that his earlier classification [D26] forces every degree of an n-vertex graph with no regular
+  induced subgraph on six or more vertices to lie between n − 18 and 17 (for n ≥ 22). This made N<sub>≥6</sub> ≤ 31 and
+  N<sub>≥6</sub> ≤ 30 possible;
+- the proposal to limit degrees in the same way for exactly six vertices, which led to the certificates with a degree
+  condition;
+- the question whether all the largest known graphs with no regular induced subgraph on exactly six vertices contain one
+  on eight. They do, and this led to the certificate that every 35-vertex graph has a regular induced subgraph on
+  exactly six or exactly eight vertices;
+- the proposal to treat the case with no K<sub>5</sub>, where a graph and its complement are no longer interchangeable;
+- the proposal to leave out whole kinds of squares, which gave a simpler certificate for N<sub>6</sub> ≤ 36.
+
+**Claude Opus 5.5 and 5.6** (AI models made by Anthropic) did most of the technical work, under his direction. For
+example, Claude:
+
+- turned the degree limits into a term that a certificate can use, and tested which limits would help before the long
+  searches;
+- worked out the cap terms in the form used for seven vertices, building on [FBQ], with a separate weight for each type;
+- extended the search and checking programs to seven and five vertices, and to the case with no K<sub>5</sub>;
+- wrote the GPU search programs, and diagnosed and fixed searches that stalled;
+- wrote the programs that turn approximate solutions into exact integer certificates;
+- wrote the checking programs and their tests, including tests that deliberately damaged certificates are rejected;
+- wrote the Lean proofs and the programs that generate their data, following the method of [O] and [FBQ] for the complete
+  proofs (none of their code is used);
+- ran the exact checks, analysed failed attempts, and drafted the documentation.
+
+**ChatGPT and Gemini**, asked for ideas, suggested, among other things, the optimisation method (Burer–Monteiro) and the
+case split behind the C<sub>7</sub> and K<sub>3</sub>+C<sub>4</sub> certificates.
+
+Every certificate can be checked with the programs here, using exact integer arithmetic. Paul Dyson takes responsibility
+for the contents.
 
 ## References
 
@@ -232,8 +287,8 @@ With 4 to 6 processes most certificates take 5 to 15 minutes. `cert_eq7_n163`, `
 Two licences, assigned by path in `REUSE.toml` (REUSE specification, https://reuse.software; check with
 `reuse lint`):
 
-- the programs (`src/`, `scripts/`, `tests/`, `check.sh`, `check_all.sh`, `Makefile`): GNU GPL-3.0-or-later, text in
-  `LICENSES/GPL-3.0-or-later.txt` (also `COPYING`);
+- the programs and the Lean proofs (`src/`, `scripts/`, `tests/`, `lean/`, `check.sh`, `check_all.sh`, `Makefile`): GNU
+  GPL-3.0-or-later, text in `LICENSES/GPL-3.0-or-later.txt` (also `COPYING`);
 - the certificates, expected outputs, checksum lists and this documentation (`certificates/`, `expected/`,
-  `SHA256SUMS`, `README.md`, [`METHOD.md`](METHOD.md), [`F_MINUS_T.md`](F_MINUS_T.md), `CITATION.cff`, `REUSE.toml`): Creative Commons Attribution 4.0
+  `SHA256SUMS`, `README.md`, `lean/README.md`, [`METHOD.md`](METHOD.md), [`F_MINUS_T.md`](F_MINUS_T.md), `CITATION.cff`, `REUSE.toml`): Creative Commons Attribution 4.0
   International (CC-BY-4.0), text in `LICENSES/CC-BY-4.0.txt`.

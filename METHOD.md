@@ -25,8 +25,8 @@ turns such a sample into an integer, its score, by adding up terms of two kinds:
    (sum_A f(A))^2 / C(N,k), which is never negative. The identity is Lemma 3.1 of Freitas Ramos, Barros Hulak and de
    Queiroz [FBQ]; the version for ordered samples is Engøy's [E].
 2. **Local terms.** These count only when v_1 and v_2 are not adjacent. Write J for the subgraph spanned by the
-   vertices adjacent to both. Three things cannot occur in J: an induced C4 (adding v_1 and v_2 gives a 4-regular
-   graph on six vertices), a K5 (adding v_1 gives a K6), and a regular induced six. The certificate has an integer
+   vertices adjacent to both. Three things cannot occur in J: an induced C<sub>4</sub> (adding v_1 and v_2 gives a 4-regular
+   graph on six vertices), a K<sub>5</sub> (adding v_1 gives a K<sub>6</sub>), and a regular induced six. The certificate has an integer
    weight w for each type of graph on at most six vertices. For each k = 0, .., 6 such that A_k = {v_3, .., v_{k+2}}
    lies in J, the term adds C(n-2,k) w[type of A_k]. Its mean for given v_1 and v_2 is the sum of w[type of A] over
    all sets A of at most six vertices of J, and the weights are such that this sum is nonnegative for every graph J
@@ -67,25 +67,25 @@ by `check.sh`:
    degree line therefore proves: **no graph on n vertices without a regular induced six (or six or more) has all its
    degrees in [a, b]**. The degree range itself is not checked here: it is the assumption of the claim (for
    `cert_ge6_n31_deg13_17` and `cert_ge6_n30_deg12_17` it is a theorem of [D26]).
-3. **Restricted windows** (`windows noK3C4`, `noC7`, `no8`). Only the windows with no induced K3+C4 or its complement
-   (no induced C7 or its complement, no regular induced 8-vertex subgraph) need a negative total. If G had no such
+3. **Restricted windows** (`windows noK3C4`, `noC7`, `no8`). Only the windows with no induced K<sub>3</sub>+C<sub>4</sub> or its complement
+   (no induced C<sub>7</sub> or its complement, no regular induced 8-vertex subgraph) need a negative total. If G had no such
    induced subgraph, none of its 9-vertex induced subgraphs would have one, and the argument goes through; so every
    G on n vertices contains one. `bin/regtypes classify` counts the regular induced 7-, 8- and 9-vertex subgraphs of
-   each window and sorts the 7-vertex ones by type (2-regular: C7 or K3+C4; 4-regular: their complements).
-4. **One orientation** (`family eq656`, for N<sub>6</sub>(5,6)). The graphs with no regular induced six and no K5 are not closed
+   each window and sorts the 7-vertex ones by type (2-regular: C<sub>7</sub> or K<sub>3</sub>+C<sub>4</sub>; 4-regular: their complements).
+4. **One orientation** (`family eq656`, for N<sub>6</sub>(5,6)). The graphs with no regular induced six and no K<sub>5</sub> are not closed
    under complements, so G is not replaced by its complement at random: the score is taken on G as it is, and the
    windows are listed up to isomorphism only (`bin/regtypes filter 6 6 5`: 168,680 graphs). Two things change:
    - Each of the 34 graphs on five vertices has its own block of pair squares (with the complement step, a root graph
      and its complement share one).
    - The local terms get a second set of weights, for the other side: for two **adjacent** roots, J' is the subgraph
      spanned by the vertices adjacent to neither, and the types are those of its **complement**. The complement of J' has no
-     induced C4, no K5 and no regular induced six, and, because G has no K5, no independent 5-set. For the first
-     pool, J now also has no K4 (with a root: K5). So both local lists are parts of the same list of 574,333 graphs:
-     those with no K4, and those with no independent 5-set; `local_check` picks them out.
+     induced C<sub>4</sub>, no K<sub>5</sub> and no regular induced six, and, because G has no K<sub>5</sub>, no independent 5-set. For the first
+     pool, J now also has no K<sub>4</sub> (with a root: K<sub>5</sub>). So both local lists are parts of the same list of 574,333 graphs:
+     those with no K<sub>4</sub>, and those with no independent 5-set; `local_check` picks them out.
 5. **Squares only** (`family ge5`, `eq5`, for N<sub>≥5</sub> and N<sub>5</sub>). The windows are the graphs on 9 vertices with no
    regular induced subgraph on 5..9 vertices (`bin/regtypes filter 5 9`: 66,308 graphs, 33,156 classes) or on
    exactly 5 (`bin/regtypes filter 5 5`: 94,893 graphs, 47,449 classes); the graph counts agree with the table of
-   [DM26]. The common neighbourhood J of two non-adjacent vertices may now contain an induced C4, so the local list and
+   [DM26]. The common neighbourhood J of two non-adjacent vertices may now contain an induced C<sub>4</sub>, so the local list and
    its types are not those above. These certificates use no local terms: every pool weight is 0, which `check.sh`
    checks (and `score9` refuses a nonzero pool weight for these families), so there is no local list to build and
    no local inequality to check. The rest of the argument is unchanged.
@@ -100,14 +100,14 @@ by `check.sh`:
    3.2], here with nine-vertex windows. The values B are a lemma outside the score:
    the graph A spanned by those vertices makes S + A (disjoint union) a graph of the family, and `bin/poolext` lists
    every such A, one vertex at a time and up to isomorphism, until none is left (`scripts/check_caps.sh`, run by
-   `check.sh`; `src/poolext.c` gives why one vertex at a time reaches every A). For `cert_ge7_n91`: S = K3, K4, C4, C5, C6, 2K3, 3K2 with B = 15, 11, 8, 8, 5, 6, 3; each value is attained, and the first two are Theorem 1.3 of
+   `check.sh`; `src/poolext.c` gives why one vertex at a time reaches every A). For `cert_ge7_n91`: S = K<sub>3</sub>, K<sub>4</sub>, C<sub>4</sub>, C<sub>5</sub>, C<sub>6</sub>, 2K<sub>3</sub>, 3K<sub>2</sub> with B = 15, 11, 8, 8, 5, 6, 3; each value is attained, and the first two are Theorem 1.3 of
    [FBQ]. The search for the triangle lists about 84 million graphs A (orders 1 to 15) and takes about 45 minutes.
    Two other families use caps:
    - `family eq7` (N<sub>7</sub>; windows `bin/regtypes filter 7 7`: 269,646 graphs, 134,841 classes). The values B follow from
      Ramsey numbers (`scripts/caps_ramsey.py`). An independent set of A and one of S together are independent, so
-     A has no independent set on 7 - alpha(S) vertices (alpha = the largest independent set); A has no K7; and if S
-     contains an induced C4, A has no triangle, because K3+C4 is regular on 7 vertices. So
-     B = R(w, 7 - alpha(S)) - 1, with w = 3 if S contains an induced C4 and w = 7 otherwise.
+     A has no independent set on 7 - alpha(S) vertices (alpha = the largest independent set); A has no K<sub>7</sub>; and if S
+     contains an induced C<sub>4</sub>, A has no triangle, because K<sub>3</sub>+C<sub>4</sub> is regular on 7 vertices. So
+     B = R(w, 7 - alpha(S)) - 1, with w = 3 if S contains an induced C<sub>4</sub> and w = 7 otherwise.
    - `family ge656` (N<sub>≥6</sub>(5,6); one orientation as in 4, squares only, windows `bin/regtypes filter 6 9 5`: 165,591
      graphs up to isomorphism). The cap terms count in the one orientation only. The values B are checked as for ge7,
      with `bin/geext` in place of `bin/poolext`: it tries every neighbourhood of the new vertex. Some of the 31 values
@@ -119,7 +119,7 @@ They also use two more kinds of squares, both read by `score9` (encoding below):
 
 The two certificates for seven vertices also use `links` squares: seven roots and a single tail vertex, whose value
 depends only on which of the roots it is adjacent to. There is one block of these for each graph on seven vertices, up to
-complement, that can occur on the roots: 519 of the 522. The other three are K7, C7 and K3+C4, which are regular.
+complement, that can occur on the roots: 519 of the 522. The other three are K<sub>7</sub>, C<sub>7</sub> and K<sub>3</sub>+C<sub>4</sub>, which are regular.
 
 | certificate | windows (claimed / all) | square lines: pair, rooted3, shape4, tails | degree line |
 |---|---|---|---|
@@ -146,7 +146,7 @@ one line with the sums of the weights; two of those sums are above 2^62, the lim
 
 The negative control of `check.sh` removes the degree line when there is one (some window must then be >= 0), and
 otherwise the rooted3 squares. For `cert_eq656_n32` it scores the same certificate with n = 26 instead of 32: graphs
-on 26 vertices with no K5 and no regular induced six exist (N<sub>6</sub>(5,6) = 27), so some window must be >= 0. Likewise
+on 26 vertices with no K<sub>5</sub> and no regular induced six exist (N<sub>6</sub>(5,6) = 27), so some window must be >= 0. Likewise
 `cert_ge5_n17` is scored with n = 16 and `cert_eq5_n23` with n = 20, orders at which such graphs exist [DM26],
 and `cert_ge656_n29` with n = 19 (N<sub>≥6</sub>(5,6) = 20 [D26]).
 `cert_ge7_n91` is scored with n = 29 and `cert_eq7_n163` with n = 70, where such graphs exist too [DM26]. `cert_eq6_n36` has only pair squares and is scored
@@ -187,10 +187,10 @@ orientation. `local_check` reads the certificate without this line.
 
 **Families.** `score9` reads the environment variable `CG9_FAMILY`: `eq6` (default; forbidden regular order 6) or
 `ge6` (forbidden orders 6..9). It changes only which windows are valid inputs (score9 refuses a window with a
-forbidden regular set); the scoring is the same. `eq656` (forbidden regular order 6, and K5) does change the scoring:
+forbidden regular set); the scoring is the same. `eq656` (forbidden regular order 6, and K<sub>5</sub>) does change the scoring:
 the window total is the sum over the 9! orderings of W alone, without its complement, and the file has one more line.
 `ge5`, `eq5`, `ge7` and `eq7` (forbidden orders 5..9, 5, 7..9, 7) score as `ge6` but refuse a nonzero pool weight.
-`ge656` (forbidden orders 6..9, and K5) scores as `eq656`; its certificate has every pool weight 0 and no `poolc` line.
+`ge656` (forbidden orders 6..9, and K<sub>5</sub>) scores as `eq656`; its certificate has every pool weight 0 and no `poolc` line.
 
 **Cap lines** `cap k mask B nt rmask_1 w_1 .. rmask_nt w_nt` (at most 32; w >= 0). S is the
 graph on k vertices with adjacency `mask`. For an ordering v_1..v_9 whose first k vertices induce exactly `mask`, let
@@ -204,7 +204,7 @@ be listed only once in a line. Two lines may have the same S; the terms of all c
 sum_{k=0..6} C(n-2, k) [A_k is inside J'] w'[type'(A_k)], where A_k = {v_3, .., v_{k+2}}, J' = the common non-neighbours
 of v_1 and v_2 among the window's vertices, and type'(A) = the type (table below) of the **complement** of the graph
 induced by A. The local inequality is the one of pool 2 with w' in place of w_2, over the graphs J of the pair list with
-no independent 5-set; for pool 2 itself only the J with no K4 are needed in this family.
+no independent 5-set; for pool 2 itself only the J with no K<sub>4</sub> are needed in this family.
 
 **Local terms.** For t = 2 (pool 2) and t = 3 (pool 3): when v_1..v_t are pairwise non-adjacent, the score gains
 sum_{k=0..8-t} C(n-t, k) [A_k is inside J] w_t[type(A_k)], where A_k = {v_{t+1}, .., v_{t+k}} and J = the common
@@ -215,9 +215,9 @@ neighbours of v_1..v_t among the window's vertices. The type of a set of s <= 6 
 | 0, 1 | 0, 1 | -- |
 | 2 | 2, 3 | non-edge, edge |
 | 3 | 4..7 | by number of edges 0..3 |
-| 4 | 8..17 | sorted degree sequence 0000, 0011, 0112, 0222, 1113, 1111, 1122, 1223, 2233, 3333 (C4 = 2222 cannot occur) |
-| 5 | 18..44 | the 27 least masks of 5-vertex graphs with no induced C4 and no K5, sorted increasingly |
-| 6 | 45..134 | the 90 least masks of 6-vertex graphs with no induced C4, no K5 and not regular, sorted increasingly |
+| 4 | 8..17 | sorted degree sequence 0000, 0011, 0112, 0222, 1113, 1111, 1122, 1223, 2233, 3333 (C<sub>4</sub> = 2222 cannot occur) |
+| 5 | 18..44 | the 27 least masks of 5-vertex graphs with no induced C<sub>4</sub> and no K<sub>5</sub>, sorted increasingly |
+| 6 | 45..134 | the 90 least masks of 6-vertex graphs with no induced C<sub>4</sub>, no K<sub>5</sub> and not regular, sorted increasingly |
 
 Pool 3 uses the types 0..44 (sets of at most 5 vertices). By the three exclusions for J ("The argument",
 item 2), every set that a local term can meet has one of these types.

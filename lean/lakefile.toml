@@ -1,0 +1,25 @@
+name = "RegularCert"
+version = "0.1.0"
+defaultTargets = ["RegularCert"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.30.0"
+
+[[lean_lib]]
+name = "RegularCert"
+
+# lake build N46: the complete proof of N_6 <= 46. The theorems of a file are checked one after the other to save memory.
+[[lean_lib]]
+name = "N46"
+moreLeanArgs = ["-DElab.async=false"]
+
+# lake build N113: the complete proofs with windows of nine vertices (about 50 hours of processor time); one bound: lake build N113.FiveFinal, and so on.
+[[lean_lib]]
+name = "N113"
+moreLeanArgs = ["-DElab.async=false"]
