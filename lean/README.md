@@ -16,12 +16,12 @@ A Lean 4 library (mathlib v4.30.0) with two kinds of proof:
 | `RegularCert/Certificate.lean` | square lines and cap lines have a nonnegative sum over the ordered samples of any graph (for cap lines: any graph for which the cap values hold); so if every window total is negative, the bound follows |
 | `RegularCert/Local.lean` | the same for local terms (`pool 2`, `poolc 2`) and the degree line |
 | `RegularCert/Six.lean` | the local list is enough for the local terms; the statement of every kind of certificate for five and six vertices |
-| `RegularCert/Main.lean` | N<sub>≥7</sub> ≤ 91 and N<sub>7</sub> ≤ 163 |
-| `RegularCert/Consequences.lean` | f(n) - t(n) ≥ 2 for 91 ≤ n ≤ 101 |
+| `RegularCert/Main.lean` | N<sub>≥7</sub> ≤ 90 and N<sub>7</sub> ≤ 163 |
+| `RegularCert/Consequences.lean` | f(n) - t(n) ≥ 2 for 90 ≤ n ≤ 101 |
 
 | certificates | theorem |
 |---|---|
-| `cert_ge7_n91`, `cert_eq7_n163` | `ge7_91`, `eq7_163` |
+| `cert_ge7_n90`, `cert_eq7_n163` | `ge7_90`, `eq7_163` |
 | `cert_eq6_n36`, `cert_ge6_n32` | `eq6_bound`, `ge6_bound` |
 | `cert_eq6_n35_deg15_19`, `cert_eq6_n34_deg14_19`, `cert_eq6_n33_deg14_18` | `eq6_degree` |
 | `cert_eq6_n35_noC7`, `cert_eq6_n35_noK3C4`, `cert_eq6_n35_no8` | `eq6_contains` (the first two), `eq6_no8` |

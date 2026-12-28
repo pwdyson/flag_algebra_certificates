@@ -2,22 +2,22 @@
 
 New results:
 
-- **N<sub>≥7</sub> ≤ 91**: every graph on 91 vertices has a regular induced subgraph on at least seven vertices. The
+- **N<sub>≥7</sub> ≤ 90**: every graph on 90 vertices has a regular induced subgraph on at least seven vertices. The
   previous bound was 106 [FBQ].
 - **N<sub>7</sub> ≤ 163**: every graph on 163 vertices has a regular induced subgraph on exactly seven vertices. The previous
   bound was the Ramsey bound R(7,7) ≤ 492 [Rad].
 
-**What 91 settles:**
+**What 90 settles:**
 
 - **f(n) - t(n) ≥ 1 for n = 102, 103, 104 and 105.** These four orders were the gap in the known range, so now
   f(n) > t(n) for every n with 7 ≤ n ≤ 204.
-- **f(n) - t(n) ≥ 2 for 91 ≤ n ≤ 101.** Previously only f(n) - t(n) ≥ 1 was known for these n.
+- **f(n) - t(n) ≥ 2 for 90 ≤ n ≤ 101.** Previously only f(n) - t(n) ≥ 1 was known for these n.
 
 Here f(n) is the largest k such that every graph on n vertices has a regular induced subgraph on at least k vertices, and
 t(n) is the largest k with R(k,k) ≤ n, the size of clique or independent set that Ramsey's theorem guarantees. A clique
 or an independent set is regular, so f(n) ≥ t(n); Erdős [Er1, Er2] asked whether f(n) - t(n) tends to infinity. [FBQ]
-proved f(n) > t(n) for 7 ≤ n ≤ 101 and for 106 ≤ n ≤ 204. N<sub>≥7</sub> ≤ 91 gives f(n) ≥ 7 for every n ≥ 91, while
-t(n) = 5 for 91 ≤ n ≤ 101 and t(n) ≤ 6 for n = 102 to 105. [`F_MINUS_T.md`](F_MINUS_T.md) has a table of what is proved about f(n),
+proved f(n) > t(n) for 7 ≤ n ≤ 101 and for 106 ≤ n ≤ 204. N<sub>≥7</sub> ≤ 90 gives f(n) ≥ 7 for every n ≥ 90, while
+t(n) = 5 for 90 ≤ n ≤ 101 and t(n) ≤ 6 for n = 102 to 105. [`F_MINUS_T.md`](F_MINUS_T.md) has a table of what is proved about f(n),
 t(n) and their difference for every n up to 300.
 
 Exactly six vertices:
@@ -38,7 +38,7 @@ checks that no graph is missing. Except for N<sub>≥5</sub> and N<sub>5</sub> t
 | | N<sub>≥5</sub> | N<sub>5</sub> | N<sub>≥6</sub> | N<sub>6</sub> | N<sub>≥7</sub> | N<sub>7</sub> |
 |---|---|---|---|---|---|---|
 | proved in Lean | = 17 | ≤ 23 | ≤ 33 | ≤ 39 | ≤ 113 | ≤ 400 |
-| certificate alone | ≤ 17 | ≤ 23 | ≤ 32 | ≤ 36 | ≤ 91 | ≤ 163 |
+| certificate alone | ≤ 17 | ≤ 23 | ≤ 32 | ≤ 36 | ≤ 90 | ≤ 163 |
 
 It also proves ten exact values, known before from exhaustive computer searches [D26]. N<sub>≥6</sub>(r,s) is the smallest N such that every graph on N
 vertices has a clique on r vertices, an independent set on s vertices or a regular induced subgraph on at least six vertices; N<sub>6</sub>(r,s) is the
@@ -57,7 +57,7 @@ The bounds in the row "proved in Lean" and the ten exact values are proved entir
 You need a 64-bit C compiler with `__int128` (GCC or Clang), GNU make, bash, Python 3, `sha256sum` or `shasum`, and nauty
 (https://pallini.di.uniroma1.it/; its programs `geng`, `labelg` and `complg`).
 
-1. **Get the certificates.** They are too large for the repository (396 MB in all), so a clone contains only their claim
+1. **Get the certificates.** They are too large for the repository (388 MB in all), so a clone contains only their claim
    files. Download the `cert_*.txt` files, or the archive that contains them all, from this repository's
    [Releases page](https://github.com/pwdyson/flag_algebra_certificates/releases)
    and put them in `certificates/`.
@@ -122,7 +122,7 @@ condition is proved.
 
 | certificate | n | result |
 |---|---|---|
-| `cert_ge7_n91` | 91 | **N<sub>≥7</sub> ≤ 91**: every graph on 91 vertices has a regular induced subgraph on at least seven vertices. Improves 106 [FBQ]; it uses seven cap values, which `check.sh` recomputes from scratch |
+| `cert_ge7_n90` | 90 | **N<sub>≥7</sub> ≤ 90**: every graph on 90 vertices has a regular induced subgraph on at least seven vertices. Improves 106 [FBQ]; it uses seven cap values, which `check.sh` recomputes from scratch |
 
 **Exactly seven (N<sub>7</sub>).** Known: N<sub>7</sub> ≤ R(7,7) ≤ 492 [Rad].
 
@@ -215,7 +215,7 @@ the same certificate at an order where a graph of the family exists or with a ne
 ## Running time
 
 With 4 to 6 processes most certificates take 5 to 15 minutes. `cert_eq7_n163`, `cert_eq656_n32` and `cert_ge656_n29` take 20 to
-30 minutes, and `cert_ge7_n91` about an hour, most of it for the cap values (one process).
+30 minutes, and `cert_ge7_n90` about an hour, most of it for the cap values (one process).
 
 ## Files
 

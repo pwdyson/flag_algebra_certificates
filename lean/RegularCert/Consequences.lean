@@ -4,7 +4,7 @@ import Mathlib.Order.ConditionallyCompleteLattice.Finset
 import Mathlib.Tactic
 
 /-!
-# N, f, t, and what `N_{>=7} <= 91` gives
+# N, f, t, and what `N_{>=7} <= 90` gives
 
 The bound itself and the Ramsey bounds are hypotheses here: this file proves only the step from them to the statements about
 `f(n) - t(n)`.
@@ -76,19 +76,19 @@ theorem t_le_f (n : ℕ) : t n ≤ f n := by
   obtain ⟨S, c, r⟩ := (Nat.sSup_mem ne bdd G).hasReg
   exact ⟨S, c.ge, r⟩
 
-/-- **`f(n) - t(n) >= 2` for `91 <= n <= 101`**, from the bound 91 and a graph on 101 vertices with no clique or
+/-- **`f(n) - t(n) >= 2` for `90 <= n <= 101`**, from the bound 90 and a graph on 101 vertices with no clique or
 independent set on six vertices (`R(6,6) >= 102`). -/
-theorem two_le_f_sub_t (bound : ∀ G : SimpleGraph (Fin 91), HasRegGE G 7)
-    (ramsey : ∃ G : SimpleGraph (Fin 101), ¬ HasHom G 6) {n : ℕ} (h1 : 91 ≤ n) (h2 : n ≤ 101) : t n + 2 ≤ f n := by
+theorem two_le_f_sub_t (bound : ∀ G : SimpleGraph (Fin 90), HasRegGE G 7)
+    (ramsey : ∃ G : SimpleGraph (Fin 101), ¬ HasHom G 6) {n : ℕ} (h1 : 90 ≤ n) (h2 : n ≤ 101) : t n + 2 ≤ f n := by
   obtain ⟨G, hG⟩ := ramsey
   have a := le_f (forall_hasRegGE_mono h1 bound)
   have b := t_le h2 G hG
   omega
 
-/-- **`f(n) - t(n) >= 1` for `91 <= n <= 204`**, from the bound 91 and a graph on 204 vertices with no clique or
+/-- **`f(n) - t(n) >= 1` for `90 <= n <= 204`**, from the bound 90 and a graph on 204 vertices with no clique or
 independent set on seven vertices (`R(7,7) >= 205`). -/
-theorem one_le_f_sub_t (bound : ∀ G : SimpleGraph (Fin 91), HasRegGE G 7)
-    (ramsey : ∃ G : SimpleGraph (Fin 204), ¬ HasHom G 7) {n : ℕ} (h1 : 91 ≤ n) (h2 : n ≤ 204) : t n + 1 ≤ f n := by
+theorem one_le_f_sub_t (bound : ∀ G : SimpleGraph (Fin 90), HasRegGE G 7)
+    (ramsey : ∃ G : SimpleGraph (Fin 204), ¬ HasHom G 7) {n : ℕ} (h1 : 90 ≤ n) (h2 : n ≤ 204) : t n + 1 ≤ f n := by
   obtain ⟨G, hG⟩ := ramsey
   have a := le_f (forall_hasRegGE_mono h1 bound)
   have b := t_le h2 G hG

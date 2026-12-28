@@ -100,7 +100,7 @@ by `check.sh`:
    3.2], here with nine-vertex windows. The values B are a lemma outside the score:
    the graph A spanned by those vertices makes S + A (disjoint union) a graph of the family, and `bin/poolext` lists
    every such A, one vertex at a time and up to isomorphism, until none is left (`scripts/check_caps.sh`, run by
-   `check.sh`; `src/poolext.c` gives why one vertex at a time reaches every A). For `cert_ge7_n91`: S = K<sub>3</sub>, K<sub>4</sub>, C<sub>4</sub>, C<sub>5</sub>, C<sub>6</sub>, 2K<sub>3</sub>, 3K<sub>2</sub> with B = 15, 11, 8, 8, 5, 6, 3; each value is attained, and the first two are Theorem 1.3 of
+   `check.sh`; `src/poolext.c` gives why one vertex at a time reaches every A). For `cert_ge7_n90`: S = K<sub>3</sub>, K<sub>4</sub>, C<sub>4</sub>, C<sub>5</sub>, C<sub>6</sub>, 2K<sub>3</sub>, 3K<sub>2</sub> with B = 15, 11, 8, 8, 5, 6, 3; each value is attained, and the first two are Theorem 1.3 of
    [FBQ]. The search for the triangle lists about 84 million graphs A (orders 1 to 15) and takes about 45 minutes.
    Two other families use caps:
    - `family eq7` (N<sub>7</sub>; windows `bin/regtypes filter 7 7`: 269,646 graphs, 134,841 classes). The values B follow from
@@ -118,8 +118,9 @@ They also use two more kinds of squares, both read by `score9` (encoding below):
 `tails` with two roots, once for non-adjacent roots (the same as `rooted3`) and once for adjacent roots.
 
 The two certificates for seven vertices also use `links` squares: seven roots and a single tail vertex, whose value
-depends only on which of the roots it is adjacent to. There is one block of these for each graph on seven vertices, up to
+depends only on which of the roots it is adjacent to. In `cert_eq7_n163` there is one block of these for each graph on seven vertices, up to
 complement, that can occur on the roots: 519 of the 522. The other three are K<sub>7</sub>, C<sub>7</sub> and K<sub>3</sub>+C<sub>4</sub>, which are regular.
+`cert_ge7_n90` uses 484 of the 519.
 
 | certificate | windows (claimed / all) | square lines: pair, rooted3, shape4, tails | degree line |
 |---|---|---|---|
@@ -138,18 +139,18 @@ complement, that can occur on the roots: 519 of the 522. The other three are K<s
 | `cert_ge5_n17` | 33,156 / 33,156 | 2,048, 32, 8, 32 | -- |
 | `cert_eq5_n23` | 47,449 / 47,449 | 2,048, 32, 8, 32 | -- |
 | `cert_ge656_n29` | 165,591 / 165,591 | 8,704, 64 (32 + 32), 10, 32; and 31 cap lines | -- |
-| `cert_ge7_n91` | 134,476 / 134,476 | 2,115 (2,114 on five roots, 1 on four), 32, 6, 0; 4,152 `links`; and 8 cap lines for 7 graphs S | -- |
+| `cert_ge7_n90` | 134,476 / 134,476 | 1,952, 17, 0, 0; 1,390 `links`; and 7 cap lines | -- |
 | `cert_eq7_n163` | 134,841 / 134,841 | 4,795 (4,608 on five roots, 187 on four), 32, 8, 0; 4,152 `links`; and 14 cap lines for 13 graphs S | -- |
 
-In each of these two certificates one graph S has two cap lines. The terms of both lines are added, so this is the same as
-one line with the sums of the weights; two of those sums are above 2^62, the limit for a single entry (see "File" below).
+In `cert_eq7_n163` one graph S has two cap lines. The terms of both lines are added, so this is the same as
+one line with the sum of the weights; that sum is above 2^62, the limit for a single entry (see "File" below).
 
 The negative control of `check.sh` removes the degree line when there is one (some window must then be >= 0), and
 otherwise the rooted3 squares. For `cert_eq656_n32` it scores the same certificate with n = 26 instead of 32: graphs
 on 26 vertices with no K<sub>5</sub> and no regular induced six exist (N<sub>6</sub>(5,6) = 27), so some window must be >= 0. Likewise
 `cert_ge5_n17` is scored with n = 16 and `cert_eq5_n23` with n = 20, orders at which such graphs exist [DM26],
 and `cert_ge656_n29` with n = 19 (N<sub>≥6</sub>(5,6) = 20 [D26]).
-`cert_ge7_n91` is scored with n = 29 and `cert_eq7_n163` with n = 70, where such graphs exist too [DM26]. `cert_eq6_n36` has only pair squares and is scored
+`cert_ge7_n90` is scored with n = 29 and `cert_eq7_n163` with n = 70, where such graphs exist too [DM26]. `cert_eq6_n36` has only pair squares and is scored
 with n = 27, an order at which graphs with no regular induced six exist [DM26].
 
 ## Encoding (enough to write an independent checker)
