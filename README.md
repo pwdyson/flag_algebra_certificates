@@ -40,7 +40,16 @@ checks that no graph is missing. Except for N<sub>≥5</sub> and N<sub>5</sub> t
 | proved in Lean | = 17 | ≤ 23 | ≤ 33 | ≤ 39 | ≤ 113 | ≤ 400 |
 | certificate alone | ≤ 17 | ≤ 23 | ≤ 32 | ≤ 36 | ≤ 91 | ≤ 163 |
 
-The bounds in the row "proved in Lean" are proved entirely in Lean, with nothing left to other programs. The stronger bounds in the row
+It also proves ten exact values, known before from exhaustive computer searches [D26]. N<sub>≥6</sub>(r,s) is the smallest N such that every graph on N
+vertices has a clique on r vertices, an independent set on s vertices or a regular induced subgraph on at least six vertices; N<sub>6</sub>(r,s) is the
+same with exactly six:
+
+| (r,s) | (3,3) | (3,4) | (3,5) | (3,6) | (4,4) |
+|---|---|---|---|---|---|
+| N<sub>≥6</sub>(r,s) | 6 | 9 | 11 | 14 | 13 |
+| N<sub>6</sub>(r,s) | 6 | 9 | 12 | 14 | 18 |
+
+The bounds in the row "proved in Lean" and the ten exact values are proved entirely in Lean, with nothing left to other programs. The stronger bounds in the row
 "certificate alone" are not: for them Lean proves that the method is correct, and `check.sh` does the numerical checks.
 
 ## Quick start
@@ -232,7 +241,7 @@ Barros Hulak and de Queiroz [FBQ], and extended to nine-vertex windows by Engøy
 
 **Paul Dyson** directed the project: he chose the problems and target bounds, decided which approaches to pursue or
 drop, ran the large GPU searches, and decided what to publish. He also chose what to prove completely in Lean, including
-N<sub>≥5</sub> = 17 and a bound for N<sub>7</sub>. Examples of his mathematical contributions:
+N<sub>≥5</sub> = 17, a bound for N<sub>7</sub> and the exact values for small (r,s). Examples of his mathematical contributions:
 
 - the observation that his earlier classification [D26] forces every degree of an n-vertex graph with no regular
   induced subgraph on six or more vertices to lie between n − 18 and 17 (for n ≥ 22). This made N<sub>≥6</sub> ≤ 31 and
@@ -243,7 +252,9 @@ N<sub>≥5</sub> = 17 and a bound for N<sub>7</sub>. Examples of his mathematica
   on eight. They do, and this led to the certificate that every 35-vertex graph has a regular induced subgraph on
   exactly six or exactly eight vertices;
 - the proposal to treat the case with no K<sub>5</sub>, where a graph and its complement are no longer interchangeable;
-- the proposal to leave out whole kinds of squares, which gave a simpler certificate for N<sub>6</sub> ≤ 36.
+- the proposal to leave out whole kinds of squares, which gave a simpler certificate for N<sub>6</sub> ≤ 36;
+- the observation that for s = 6 the independent set need not be excluded separately, because six independent vertices
+  are already a regular induced subgraph. This gave the simpler Lean statement for (3,6).
 
 **Claude Opus 5.5 and 5.6** (AI models made by Anthropic) did most of the technical work, under his direction. For
 example, Claude:

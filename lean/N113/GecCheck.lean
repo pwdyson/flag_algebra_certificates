@@ -1,0 +1,29 @@
+import N113.GecTab
+import N113.GecCls
+import N113.NineCov
+
+/-! Written by `gen/small9.py`. -/
+
+namespace N113.Gec
+
+open N46 (force force_eq)
+
+/-- Windows `start, .., start + n - 1`. -/
+def checkFrom (start : Nat) : Nat → Bool
+  | 0 => true
+  | n+1 => force (Nine.entry9 cls9 (Nat.add start n)) (fun a => Nine11.check labels vecs a) && checkFrom start n
+
+theorem checkFrom_spec {s n : ℕ} (h : checkFrom s n = true) : ∀ i, s ≤ i → i < s + n → Nine11.check labels vecs (Nine.entry9 cls9 i) = true := by
+  induction n with
+  | zero => intro i h1 h2; omega
+  | succ n ih =>
+    rw [checkFrom, force_eq, Bool.and_eq_true] at h
+    intro i h1 h2
+    rcases Nat.lt_succ_iff_lt_or_eq.1 (show i < Nat.succ (s + n) from h2) with hi | rfl
+    · exact ih h.2 i h1 hi
+    · exact h.1
+
+theorem below {P : ℕ → Prop} {a b : ℕ} (h : ∀ i < a, P i) (h' : ∀ i, a ≤ i → i < b → P i) : ∀ i < b, P i := fun i hi =>
+  if q : i < a then h i q else h' i (by omega) hi
+
+end N113.Gec

@@ -2,8 +2,8 @@
 
 A Lean 4 library (mathlib v4.30.0) with two kinds of proof:
 
-- **Complete proofs**, with nothing left to other programs: seven bounds, among them N<sub>≥5</sub> = 17 and N<sub>6</sub> ≤ 39.
-  Most of the bounds are weaker than those of the certificates.
+- **Complete proofs**, with nothing left to other programs: seven bounds, among them N<sub>≥5</sub> = 17 and N<sub>6</sub> ≤ 39, and ten exact values with a clique and
+  an independent set excluded. Most of the bounds are weaker than those of the certificates.
 - **The method, for the certificates**: if the numerical checks of a certificate hold, so does its bound. Lean proves this step (the reasoning of
   `METHOD.md`); the numerical checks are the work of `check.sh`.
 
@@ -78,6 +78,32 @@ stopped improving. For N<sub>≥5</sub> nothing is lost: 17 is the exact value.
 
 For N<sub>≥7</sub> the main certificate has windows of eight vertices and one cap: in a graph with no regular induced subgraph on seven or more vertices, a
 triangle has at most 16 common non-neighbours (`N113.In17.cap16`). The cap is proved by a certificate of the nine-vertex form.
+
+## Exact values with a clique and an independent set excluded
+
+ge6(r,s), written N<sub>≥6</sub>(r,s) in the main `README.md`, is the smallest N such that every graph on N vertices has a clique on r vertices, an independent
+set on s vertices or a regular induced subgraph on at least six vertices; eq6(r,s) is the same with exactly six. The values were known from exhaustive
+computer searches [D26]. `N113/SmallFinal.lean` collects ten theorems, each with both
+bounds: the upper bound for every graph on at least that number of vertices, the lower bound from a graph on one vertex fewer.
+
+| (r,s) | ge6 | eq6 | files | upper bound |
+|---|---|---|---|---|
+| (3,3) | 6 | 6 | `SmallRam.lean` | complete lists |
+| (3,4) | 9 | 9 | `SmallRam.lean` | complete lists |
+| (3,5) | 11 | 12 | `GecFinal.lean`, `EqcFinal.lean` | certificates, 114 and 134 windows of nine vertices |
+| (3,6) | 14 | 14 | `GeaFinal.lean`, `EqaFinal.lean` | certificates, 676 and 725 windows |
+| (4,4) | 13 | 18 | `GfaFinal.lean`, `EqbFinal.lean` | ge6: complete lists; eq6: a certificate, 7,193 windows |
+
+A certificate here has the form of the section above. A proof by complete lists adds one vertex at a time until no graph is left. For ge6(4,4) the neighbours of the
+new vertex are decided one by one, and a branch ends as soon as it contains an excluded set or leads to a graph of the next list (`TreeCov.lean`); this
+leaves 3,142,616 cases. We found no certificate of this form that gives ge6(4,4) ≤ 13.
+
+For s = 6 the independent set says nothing new, since six independent vertices are a regular induced subgraph. `SmallCor.lean` states this for (3,6): every graph on at
+least 14 vertices has a triangle or a regular induced subgraph on at least six vertices, the same holds with exactly six, and 13 vertices are not enough.
+
+None of these proofs uses another one of them, or a published result: each case is checked from the beginning.
+
+All ten together, from an empty folder: 5.5 hours of processor time, 68 minutes with 5 processes.
 
 ## What makes a complete proof fast or slow
 
@@ -158,5 +184,12 @@ lake build N113.EqvFinal          # N_7 <= 400
 
 `lake build N113` builds all six. Each ends by printing its theorem's axioms, which should be the three standard ones.
 
+The ten exact values need one more step first. Their files for ge6(4,4) = 13 (62 MB) are not in the repository; a program writes them, always the same:
+
+```
+python3 N113/gen/lists44.py N113  # Python 3.10 or later, no packages; about 4 minutes with 7 processes
+lake build N113.SmallFinal
+```
+
 Most of the files in `N46` and `N113` were written by the programs in their `gen` folders, which are included to show how. Nothing in a proof depends on them:
-Lean checks what they wrote. The programs for `N113` need the certificates and lists of windows they started from, which are not included.
+Lean checks what they wrote. Except for `lists44.py`, the programs for `N113` need the certificates and lists of windows they started from, which are not included.
