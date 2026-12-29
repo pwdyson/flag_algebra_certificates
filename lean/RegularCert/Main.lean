@@ -22,12 +22,12 @@ theorem ge7_90 (C : Certificate)
   have bound : ∀ G : SimpleGraph (Fin 90), HasRegGE G 7 := C.hasRegGE (by norm_num) neg caps
   exact ⟨fun n hn => forall_hasRegGE_mono hn bound, Nge_le bound, fun n h1 h2 => two_le_f_sub_t bound ramsey h1 h2⟩
 
-/-- `N_7 <= 163`: every graph on 163 or more vertices has a regular induced subgraph on exactly seven vertices, from a
-certificate with host order 163. -/
-theorem eq7_163 (C : Certificate)
-    (neg : ∀ H : SimpleGraph (Fin 9), ¬ HasReg H 7 → C.total 163 H < 0)
-    (caps : ∀ T ∈ C.caps, ∀ G : SimpleGraph (Fin 163), ¬ HasReg G 7 → T.Valid G) :
-    ∀ n ≥ 163, ∀ G : SimpleGraph (Fin n), HasReg G 7 := fun _ hn G =>
+/-- `N_7 <= 162`: every graph on 162 or more vertices has a regular induced subgraph on exactly seven vertices, from a
+certificate with host order 162. -/
+theorem eq7_162 (C : Certificate)
+    (neg : ∀ H : SimpleGraph (Fin 9), ¬ HasReg H 7 → C.total 162 H < 0)
+    (caps : ∀ T ∈ C.caps, ∀ G : SimpleGraph (Fin 162), ¬ HasReg G 7 → T.Valid G) :
+    ∀ n ≥ 162, ∀ G : SimpleGraph (Fin n), HasReg G 7 := fun _ hn G =>
   (C.hasReg (by norm_num) neg caps (G.comap (Fin.castLEEmb hn))).of_comap _
 
 end RegularCert

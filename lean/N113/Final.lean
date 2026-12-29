@@ -26,7 +26,7 @@ import N113.MainWin21
 import N113.MainWin22
 import N113.MainWin23
 
-/-! `N_{>=7} <= 113`: all kernel checks together. Written by `gen/mainwin.py`. -/
+/-! `N_{>=7} <= 111`: all kernel checks together. Written by `gen/mainwin.py`. -/
 
 namespace N113.Main
 
@@ -1585,8 +1585,8 @@ theorem on_host (G : SimpleGraph (Fin host)) : HasRegGE G 7 :=
 
 end N113.Main
 
-/-- **`N_{>=7} <= 113`**: every graph on at least 113 vertices has a regular induced subgraph on seven or more vertices. -/
-theorem N113.Nge7_le_113 : ∀ m ≥ 113, ∀ G : SimpleGraph (Fin m), RegularCert.HasRegGE G 7 := fun _ hm G =>
+/-- **`N_{>=7} <= 111`**: every graph on at least 111 vertices has a regular induced subgraph on seven or more vertices. -/
+theorem N113.Nge7_le_111 : ∀ m ≥ 111, ∀ G : SimpleGraph (Fin m), RegularCert.HasRegGE G 7 := fun _ hm G =>
   (N113.Main.on_host (G.comap (Fin.castLEEmb hm))).of_comap _
 
-#print axioms N113.Nge7_le_113
+#print axioms N113.Nge7_le_111

@@ -4,7 +4,7 @@ New results:
 
 - **N<sub>≥7</sub> ≤ 90**: every graph on 90 vertices has a regular induced subgraph on at least seven vertices. The
   previous bound was 106 [FBQ].
-- **N<sub>7</sub> ≤ 163**: every graph on 163 vertices has a regular induced subgraph on exactly seven vertices. The previous
+- **N<sub>7</sub> ≤ 162**: every graph on 162 vertices has a regular induced subgraph on exactly seven vertices. The previous
   bound was the Ramsey bound R(7,7) ≤ 492 [Rad].
 
 **What 90 settles:**
@@ -37,8 +37,8 @@ checks that no graph is missing. Except for N<sub>≥5</sub> and N<sub>5</sub> t
 
 | | N<sub>≥5</sub> | N<sub>5</sub> | N<sub>≥6</sub> | N<sub>6</sub> | N<sub>≥7</sub> | N<sub>7</sub> |
 |---|---|---|---|---|---|---|
-| proved in Lean | = 17 | ≤ 23 | ≤ 33 | ≤ 39 | ≤ 113 | ≤ 400 |
-| certificate alone | ≤ 17 | ≤ 23 | ≤ 32 | ≤ 36 | ≤ 90 | ≤ 163 |
+| proved in Lean | = 17 | ≤ 23 | ≤ 33 | ≤ 39 | ≤ 111 | ≤ 400 |
+| certificate alone | ≤ 17 | ≤ 23 | ≤ 32 | ≤ 36 | ≤ 90 | ≤ 162 |
 
 It also proves ten exact values, known before from exhaustive computer searches [D26]. N<sub>≥6</sub>(r,s) is the smallest N such that every graph on N
 vertices has a clique on r vertices, an independent set on s vertices or a regular induced subgraph on at least six vertices; N<sub>6</sub>(r,s) is the
@@ -57,7 +57,7 @@ The bounds in the row "proved in Lean" and the ten exact values are proved entir
 You need a 64-bit C compiler with `__int128` (GCC or Clang), GNU make, bash, Python 3, `sha256sum` or `shasum`, and nauty
 (https://pallini.di.uniroma1.it/; its programs `geng`, `labelg` and `complg`).
 
-1. **Get the certificates.** They are too large for the repository (388 MB in all), so a clone contains only their claim
+1. **Get the certificates.** They are too large for the repository (372 MB in all), so a clone contains only their claim
    files. Download the `cert_*.txt` files, or the archive that contains them all, from this repository's
    [Releases page](https://github.com/pwdyson/flag_algebra_certificates/releases)
    and put them in `certificates/`.
@@ -107,7 +107,7 @@ Besides the results at the top, this repository gives (all in "Results" below):
 
 This repository contains seventeen integer certificates (tables below), the programs that check them in exact
 arithmetic, and programs that regenerate from scratch every list the check runs over. No solver, floating point or
-external data is involved in the check, with one exception: the cap values of `cert_eq7_n163` rest on five published
+external data is involved in the check, with one exception: the cap values of `cert_eq7_n162` rest on four published
 Ramsey numbers R(3,t).
 
 ## Results
@@ -128,7 +128,7 @@ condition is proved.
 
 | certificate | n | result |
 |---|---|---|
-| `cert_eq7_n163` | 163 | **N<sub>7</sub> ≤ 163**: every graph on 163 vertices has a regular induced subgraph on exactly seven vertices. Rests on published Ramsey numbers as well as on the certificate: its thirteen cap values follow from R(3,3), .., R(3,7) |
+| `cert_eq7_n162` | 162 | **N<sub>7</sub> ≤ 162**: every graph on 162 vertices has a regular induced subgraph on exactly seven vertices. Rests on published Ramsey numbers as well as on the certificate: its thirteen cap values follow from R(3,3), R(3,4), R(3,5) and R(3,7) |
 
 **At least six (N<sub>≥6</sub>).** Known: 21 ≤ N<sub>≥6</sub> ≤ 29 [DM26, D26]; previous certificate bound N<sub>≥6</sub> ≤ 35 [FBQ].
 
@@ -206,7 +206,7 @@ write an independent checker.
   independently.
 - **nauty**, which generates the graphs on nine vertices and removes isomorphic copies. The lists are regenerated on every
   run, and their sizes and SHA-256 are compared with recorded values.
-- **Published Ramsey numbers**, for `cert_eq7_n163` only: R(3,3) = 6, R(3,4) = 9, R(3,5) = 14, R(3,6) = 18, R(3,7) = 23 [Rad].
+- **Published Ramsey numbers**, for `cert_eq7_n162` only: R(3,3) = 6, R(3,4) = 9, R(3,5) = 14, R(3,7) = 23 [Rad].
 - **The degree theorem of [D26]**, for N<sub>≥6</sub> ≤ 31 and N<sub>≥6</sub> ≤ 30 only.
 
 Each run also includes controls that must fail: a deliberately wrong identity, and
@@ -214,7 +214,7 @@ the same certificate at an order where a graph of the family exists or with a ne
 
 ## Running time
 
-With 4 to 6 processes most certificates take 5 to 15 minutes. `cert_eq7_n163`, `cert_eq656_n32` and `cert_ge656_n29` take 20 to
+With 4 to 6 processes most certificates take 5 to 15 minutes. `cert_eq7_n162`, `cert_eq656_n32` and `cert_ge656_n29` take 15 to
 30 minutes, and `cert_ge7_n90` about an hour, most of it for the cap values (one process).
 
 ## Files

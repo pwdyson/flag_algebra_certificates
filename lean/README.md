@@ -16,12 +16,12 @@ A Lean 4 library (mathlib v4.30.0) with two kinds of proof:
 | `RegularCert/Certificate.lean` | square lines and cap lines have a nonnegative sum over the ordered samples of any graph (for cap lines: any graph for which the cap values hold); so if every window total is negative, the bound follows |
 | `RegularCert/Local.lean` | the same for local terms (`pool 2`, `poolc 2`) and the degree line |
 | `RegularCert/Six.lean` | the local list is enough for the local terms; the statement of every kind of certificate for five and six vertices |
-| `RegularCert/Main.lean` | N<sub>≥7</sub> ≤ 90 and N<sub>7</sub> ≤ 163 |
+| `RegularCert/Main.lean` | N<sub>≥7</sub> ≤ 90 and N<sub>7</sub> ≤ 162 |
 | `RegularCert/Consequences.lean` | f(n) - t(n) ≥ 2 for 90 ≤ n ≤ 101 |
 
 | certificates | theorem |
 |---|---|
-| `cert_ge7_n90`, `cert_eq7_n163` | `ge7_90`, `eq7_163` |
+| `cert_ge7_n90`, `cert_eq7_n162` | `ge7_90`, `eq7_162` |
 | `cert_eq6_n36`, `cert_ge6_n32` | `eq6_bound`, `ge6_bound` |
 | `cert_eq6_n35_deg15_19`, `cert_eq6_n34_deg14_19`, `cert_eq6_n33_deg14_18` | `eq6_degree` |
 | `cert_eq6_n35_noC7`, `cert_eq6_n35_noK3C4`, `cert_eq6_n35_no8` | `eq6_contains` (the first two), `eq6_no8` |
@@ -59,7 +59,7 @@ by Lean's kernel. HasReg and HasRegGE are as above; each bound holds for every g
 | `N113.N5_le_23` | `EqfFinal.lean` | N<sub>5</sub> ≤ 23 | 47,449 |
 | `N113.Nge6_le_33` | `SixFinal.lean` | N<sub>≥6</sub> ≤ 33 | 94,293 |
 | `N113.N6_le_39` | `EqsFinal.lean` | N<sub>6</sub> ≤ 39 | 95,902 |
-| `N113.Nge7_le_113` | `Final.lean` | N<sub>≥7</sub> ≤ 113 | on eight vertices; 10,650 on nine for the cap |
+| `N113.Nge7_le_111` | `Final.lean` | N<sub>≥7</sub> ≤ 111 | on eight vertices; 10,650 on nine for the cap |
 | `N113.N7_le_400` | `EqvFinal.lean` | N<sub>7</sub> ≤ 400 | 134,841 |
 
 **Why not the certificates of this repository?** They would be too large for the kernel. We estimated days of computing and more than 15 GB of
@@ -67,7 +67,7 @@ memory for one of them (an estimate, not a measurement). They mix several kinds 
 cap values and local lists would need proofs of their own. So these proofs use other certificates, found for this purpose:
 
 - **One kind of square**: five roots and tails of two vertices. The checker has a single formula, and one checker, proved right once, serves
-  the four bounds for five and six vertices, N<sub>7</sub> ≤ 400 and the cap for N<sub>≥7</sub> ≤ 113.
+  the four bounds for five and six vertices, N<sub>7</sub> ≤ 400 and the cap for N<sub>≥7</sub> ≤ 111.
 - **Small data**: vectors of 16 integers of about 18 to 20 bits, equal for flags that a symmetry of the roots exchanges.
 - **Complements**: for five and six vertices and N<sub>7</sub> ≤ 400 the vectors are also equal for a flag and its complement, so one check serves a graph and its complement.
 - **Packed vectors**: a whole vector is one large integer, and one multiplication gives a dot product (the idea is Octopus Math's [O]).
@@ -107,7 +107,7 @@ All ten together, from an empty folder: 5.5 hours of processor time, 68 minutes 
 
 ## What makes a complete proof fast or slow
 
-The certificates of the complete proofs, `N46` included. N<sub>≥7</sub> ≤ 113 needs two certificates, so it has two rows.
+The certificates of the complete proofs, `N46` included. N<sub>≥7</sub> ≤ 111 needs two certificates, so it has two rows.
 
 | bound | vertices of a window | windows to score | squares (roots + tail) | root graphs | numbers per vector | other terms |
 |---|---|---|---|---|---|---|
@@ -117,8 +117,8 @@ The certificates of the complete proofs, `N46` included. N<sub>≥7</sub> ≤ 11
 | N<sub>≥6</sub> ≤ 33 | 9 | 94,293 | 5+2 | 18 | 16 | none |
 | N<sub>6</sub> ≤ 39 | 9 | 95,902 | 5+2 | 18 | 16 | none |
 | N<sub>7</sub> ≤ 400 | 9 | 134,841 | 5+2 | 18 | 16 | none |
-| N<sub>≥7</sub> ≤ 113, main | 8 | 6,118 | 6+1 and 4+2 | 78 + 6 | 32 | one kind of cap, 2,878 weights |
-| N<sub>≥7</sub> ≤ 113, cap | 9 | 10,650 | 5+2 | 34 | 16 | none |
+| N<sub>≥7</sub> ≤ 111, main | 8 | 6,118 | 6+1 and 4+2 | 78 + 6 | 32 | one kind of cap, 2,878 weights |
+| N<sub>≥7</sub> ≤ 111, cap | 9 | 10,650 | 5+2 | 34 | 16 | none |
 
 The time Lean needs:
 
@@ -130,7 +130,7 @@ The time Lean needs:
 | N<sub>≥6</sub> ≤ 33 | 0.29 s | 7.7 hours | 1.1 hours | 9.1 hours | 117 minutes |
 | N<sub>6</sub> ≤ 39 | 0.32 s | 8.5 hours | 1.4 hours | 10.1 hours | 131 minutes |
 | N<sub>7</sub> ≤ 400 | 0.34 s | 12.8 hours | 1.4 hours | 14.6 hours | 193 minutes (other programs were running) |
-| N<sub>≥7</sub> ≤ 113 | 0.87 s (main), 0.36 s (cap) | 2.5 hours | 0.7 hours | 4.7 hours | 69 minutes |
+| N<sub>≥7</sub> ≤ 111 | 0.87 s (main), 0.36 s (cap) | 2.5 hours | 0.7 hours | 4.7 hours | 69 minutes |
 
 - **The number of windows** matters most. The four bounds for five and six vertices with windows of nine vertices and N<sub>7</sub> ≤ 400 share one checker and need about
   0.3 s per window, so their time follows the length of the list.
@@ -139,7 +139,7 @@ The time Lean needs:
 - **Complements**: for five and six vertices with windows of nine vertices and for N<sub>7</sub> ≤ 400, one calculation serves a graph and its complement. The main
   certificate for N<sub>≥7</sub> scores both. Its two kinds of square, longer vectors and cap terms also cost time; how much each costs was not measured.
 
-The times of the bounds in `N113` were measured on one computer, each from an empty folder. A file needs up to 3.6 GB (the main file of N<sub>7</sub> ≤ 400 up to 6.6 GB), most of it mathlib, which the processes share.
+The times of the bounds in `N113` were measured on one computer, each from an empty folder. Those for N<sub>≥7</sub> ≤ 111 are from an earlier certificate of the same size, for 113; a sample of windows took the same time with both. A file needs up to 3.6 GB (the main file of N<sub>7</sub> ≤ 400 up to 6.6 GB), most of it mathlib, which the processes share.
 
 ## What is not proved for the certificates
 
@@ -178,7 +178,7 @@ lake build N113.FiveFinal         # N_{>=5} = 17
 lake build N113.EqfFinal          # N_5 <= 23
 lake build N113.SixFinal          # N_{>=6} <= 33
 lake build N113.EqsFinal          # N_6 <= 39
-lake build N113.Final             # N_{>=7} <= 113
+lake build N113.Final             # N_{>=7} <= 111
 lake build N113.EqvFinal          # N_7 <= 400
 ```
 

@@ -4,7 +4,7 @@ import RegularCert.Six
 /-! The axioms the main theorems use. Expected for each: `propext`, `Classical.choice`, `Quot.sound` and nothing else. -/
 
 #print axioms RegularCert.ge7_90
-#print axioms RegularCert.eq7_163
+#print axioms RegularCert.eq7_162
 #print axioms RegularCert.sampling_identity
 #print axioms RegularCert.SquareTerm.sum_nonneg
 #print axioms RegularCert.CapTerm.sum_nonneg
