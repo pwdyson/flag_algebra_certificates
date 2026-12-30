@@ -1,5 +1,0 @@
-family ge7
-windows all
-deg none
-sha256 f5c4f0fba0626a55f3b65d21faadb4137ec1ebe7e392f904af480476ec887a04
-statement every graph on 90 vertices has a regular induced subgraph on at least seven vertices

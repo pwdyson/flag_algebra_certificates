@@ -2,7 +2,7 @@
 
 A Lean 4 library (mathlib v4.30.0) with two kinds of proof:
 
-- **Complete proofs**, with nothing left to other programs: seven bounds, among them N<sub>≥5</sub> = 17 and N<sub>6</sub> ≤ 39, and ten exact values with a clique and
+- **Complete proofs**, with nothing left to other programs: seven bounds, among them N<sub>≥5</sub> = 17 and N<sub>6</sub> ≤ 39, and twelve exact values with a clique and
   an independent set excluded. Most of the bounds are weaker than those of the certificates.
 - **The method, for the certificates**: if the numerical checks of a certificate hold, so does its bound. Lean proves this step (the reasoning of
   `METHOD.md`); the numerical checks are the work of `check.sh`.
@@ -16,12 +16,12 @@ A Lean 4 library (mathlib v4.30.0) with two kinds of proof:
 | `RegularCert/Certificate.lean` | square lines and cap lines have a nonnegative sum over the ordered samples of any graph (for cap lines: any graph for which the cap values hold); so if every window total is negative, the bound follows |
 | `RegularCert/Local.lean` | the same for local terms (`pool 2`, `poolc 2`) and the degree line |
 | `RegularCert/Six.lean` | the local list is enough for the local terms; the statement of every kind of certificate for five and six vertices |
-| `RegularCert/Main.lean` | N<sub>≥7</sub> ≤ 90 and N<sub>7</sub> ≤ 162 |
-| `RegularCert/Consequences.lean` | f(n) - t(n) ≥ 2 for 90 ≤ n ≤ 101 |
+| `RegularCert/Main.lean` | N<sub>≥7</sub> ≤ 89 and N<sub>7</sub> ≤ 161 |
+| `RegularCert/Consequences.lean` | f(n) - t(n) ≥ 2 for 89 ≤ n ≤ 101 |
 
 | certificates | theorem |
 |---|---|
-| `cert_ge7_n90`, `cert_eq7_n162` | `ge7_90`, `eq7_162` |
+| `cert_ge7_n89`, `cert_eq7_n161` | `ge7_89`, `eq7_161` |
 | `cert_eq6_n36`, `cert_ge6_n32` | `eq6_bound`, `ge6_bound` |
 | `cert_eq6_n35_deg15_19`, `cert_eq6_n34_deg14_19`, `cert_eq6_n33_deg14_18` | `eq6_degree` |
 | `cert_eq6_n35_noC7`, `cert_eq6_n35_noK3C4`, `cert_eq6_n35_no8` | `eq6_contains` (the first two), `eq6_no8` |
@@ -83,7 +83,7 @@ triangle has at most 16 common non-neighbours (`N113.In17.cap16`). The cap is pr
 
 ge6(r,s), written N<sub>≥6</sub>(r,s) in the main `README.md`, is the smallest N such that every graph on N vertices has a clique on r vertices, an independent
 set on s vertices or a regular induced subgraph on at least six vertices; eq6(r,s) is the same with exactly six. The values were known from exhaustive
-computer searches [D26]. `N113/SmallFinal.lean` collects ten theorems, each with both
+computer searches [D26]. `N113/SmallFinal.lean` collects ten of the twelve theorems, each with both
 bounds: the upper bound for every graph on at least that number of vertices, the lower bound from a graph on one vertex fewer.
 
 | (r,s) | ge6 | eq6 | files | upper bound |
@@ -93,6 +93,7 @@ bounds: the upper bound for every graph on at least that number of vertices, the
 | (3,5) | 11 | 12 | `GecFinal.lean`, `EqcFinal.lean` | certificates, 114 and 134 windows of nine vertices |
 | (3,6) | 14 | 14 | `GeaFinal.lean`, `EqaFinal.lean` | certificates, 676 and 725 windows |
 | (4,4) | 13 | 18 | `GfaFinal.lean`, `EqbFinal.lean` | ge6: complete lists; eq6: a certificate, 7,193 windows |
+| (4,5) | 16 | 19 | `G16Final.lean`, `G45Final.lean`, folder `glue45` | gluing, 6,868 and 6,525 cases (see below) |
 
 A certificate here has the form of the section above. A proof by complete lists adds one vertex at a time until no graph is left. For ge6(4,4) the neighbours of the
 new vertex are decided one by one, and a branch ends as soon as it contains an excluded set or leads to a graph of the next list (`TreeCov.lean`); this
@@ -101,9 +102,26 @@ leaves 3,142,616 cases. We found no certificate of this form that gives ge6(4,4)
 For s = 6 the independent set says nothing new, since six independent vertices are a regular induced subgraph. `SmallCor.lean` states this for (3,6): every graph on at
 least 14 vertices has a triangle or a regular induced subgraph on at least six vertices, the same holds with exactly six, and 13 vertices are not enough.
 
-None of these proofs uses another one of them, or a published result: each case is checked from the beginning.
+None of the twelve proofs uses another one of them, or a published result: each case is checked from the beginning.
 
-All ten together, from an empty folder: 5.5 hours of processor time, 68 minutes with 5 processes.
+The ten theorems of `SmallFinal.lean` together, from an empty folder: 5.5 hours of processor time, 68 minutes with 5 processes.
+
+### (4,5): gluing
+
+The certificates and complete lists do not reach N<sub>≥6</sub>(4,5) = 16 and N<sub>6</sub>(4,5) = 19: our certificates of this form stop at 20 and 21, and there are
+millions of graphs to list. These two values are proved by gluing at a vertex v of largest degree D.
+
+- The neighbours of v form a graph A on D vertices with no triangle, no five independent vertices and no excluded regular subgraph. Lean proves the complete lists of these:
+  366 graphs on 1 to 10 vertices for 16, 419 on 1 to 11 vertices for 19.
+- The other vertices form a graph B without a K<sub>4</sub>, four independent vertices or an excluded regular subgraph. Listing every B would give too many cases. Instead there
+  is a small set of graphs on 4 to 8 vertices for each D such that every B contains one of them; Lean proves that too, by adding one vertex at a time until no graph is left.
+  (For 19 and D = 11 one vertex is enough.)
+- Each pair (graph A, member of the set) is one case: can the remaining pairs of vertices be chosen? The program CaDiCaL shows that they cannot and writes a refutation. Lean's
+  kernel checks it, with a checker that is itself proved correct in Lean (`glue45/Rup.lean`, `GlueSat.lean`, `GlueTab.lean`; `Rup16.lean` and so on for 16). So neither CaDiCaL
+  nor the programs that write the cases have to be trusted: wrong data can only make a check fail. We tried several kinds of wrong data, and all were refused.
+- For the lower bounds Lean checks one graph on 15 and one on 18 vertices.
+
+The refutations and compiled files are too large for the repository (26 GB for 19, 60 GB for 16). One program makes them again and does the whole proof; see "Build".
 
 ## What makes a complete proof fast or slow
 
@@ -184,12 +202,31 @@ lake build N113.EqvFinal          # N_7 <= 400
 
 `lake build N113` builds all six. Each ends by printing its theorem's axioms, which should be the three standard ones.
 
-The ten exact values need one more step first. Their files for ge6(4,4) = 13 (62 MB) are not in the repository; a program writes them, always the same:
+The ten exact values of `SmallFinal.lean` need one more step first. Their files for ge6(4,4) = 13 (62 MB) are not in the repository; a program writes them, always the same:
 
 ```
 python3 N113/gen/lists44.py N113  # Python 3.10 or later, no packages; about 4 minutes with 7 processes
 lake build N113.SmallFinal
 ```
 
+The two values for (4,5) have a program of their own, because their data are made on the spot. It needs a C compiler; CaDiCaL comes with Lean:
+
+```
+python3 glue45/build.py 19 /path/to/folder19 5    # N_6(4,5) = 19, with 5 processes
+python3 glue45/build.py 16 /path/to/folder16 5    # N_{>=6}(4,5) = 16
+```
+
+The last line should say PROVED and name the three standard axioms. The program can be stopped and started again with the same folder: finished files are kept.
+It writes nothing in this folder.
+
+On our computer (8 cores, busy with other work, Lean limited to 6 GB of memory) the steps took, in hours added over all processes:
+
+| | refutations (CaDiCaL) | Lean's kernel, all cases | everything else | disk space |
+|---|---|---|---|---|
+| 19 | 14 | about 150 | 11 | 26 GB |
+| 16 | 5 | about 61 | 5 | 60 GB |
+
+The last steps read all compiled cases and go faster with more memory.
+
 Most of the files in `N46` and `N113` were written by the programs in their `gen` folders, which are included to show how. Nothing in a proof depends on them:
-Lean checks what they wrote. Except for `lists44.py`, the programs for `N113` need the certificates and lists of windows they started from, which are not included.
+Lean checks what they wrote. Except for `lists44.py` and the programs for (4,5), the programs for `N113` need the certificates and lists of windows they started from, which are not included.

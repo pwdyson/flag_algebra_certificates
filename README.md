@@ -2,22 +2,22 @@
 
 New results:
 
-- **N<sub>≥7</sub> ≤ 90**: every graph on 90 vertices has a regular induced subgraph on at least seven vertices. The
+- **N<sub>≥7</sub> ≤ 89**: every graph on 89 vertices has a regular induced subgraph on at least seven vertices. The
   previous bound was 106 [FBQ].
-- **N<sub>7</sub> ≤ 162**: every graph on 162 vertices has a regular induced subgraph on exactly seven vertices. The previous
+- **N<sub>7</sub> ≤ 161**: every graph on 161 vertices has a regular induced subgraph on exactly seven vertices. The previous
   bound was the Ramsey bound R(7,7) ≤ 492 [Rad].
 
-**What 90 settles:**
+**What 89 settles:**
 
 - **f(n) - t(n) ≥ 1 for n = 102, 103, 104 and 105.** These four orders were the gap in the known range, so now
   f(n) > t(n) for every n with 7 ≤ n ≤ 204.
-- **f(n) - t(n) ≥ 2 for 90 ≤ n ≤ 101.** Previously only f(n) - t(n) ≥ 1 was known for these n.
+- **f(n) - t(n) ≥ 2 for 89 ≤ n ≤ 101.** Previously only f(n) - t(n) ≥ 1 was known for these n.
 
 Here f(n) is the largest k such that every graph on n vertices has a regular induced subgraph on at least k vertices, and
 t(n) is the largest k with R(k,k) ≤ n, the size of clique or independent set that Ramsey's theorem guarantees. A clique
 or an independent set is regular, so f(n) ≥ t(n); Erdős [Er1, Er2] asked whether f(n) - t(n) tends to infinity. [FBQ]
-proved f(n) > t(n) for 7 ≤ n ≤ 101 and for 106 ≤ n ≤ 204. N<sub>≥7</sub> ≤ 90 gives f(n) ≥ 7 for every n ≥ 90, while
-t(n) = 5 for 90 ≤ n ≤ 101 and t(n) ≤ 6 for n = 102 to 105. [`F_MINUS_T.md`](F_MINUS_T.md) has a table of what is proved about f(n),
+proved f(n) > t(n) for 7 ≤ n ≤ 101 and for 106 ≤ n ≤ 204. N<sub>≥7</sub> ≤ 89 gives f(n) ≥ 7 for every n ≥ 89, while
+t(n) = 5 for 89 ≤ n ≤ 101 and t(n) ≤ 6 for n = 102 to 105. [`F_MINUS_T.md`](F_MINUS_T.md) has a table of what is proved about f(n),
 t(n) and their difference for every n up to 300.
 
 Exactly six vertices:
@@ -38,18 +38,18 @@ checks that no graph is missing. Except for N<sub>≥5</sub> and N<sub>5</sub> t
 | | N<sub>≥5</sub> | N<sub>5</sub> | N<sub>≥6</sub> | N<sub>6</sub> | N<sub>≥7</sub> | N<sub>7</sub> |
 |---|---|---|---|---|---|---|
 | proved in Lean | = 17 | ≤ 23 | ≤ 33 | ≤ 39 | ≤ 111 | ≤ 400 |
-| certificate alone | ≤ 17 | ≤ 23 | ≤ 32 | ≤ 36 | ≤ 90 | ≤ 162 |
+| certificate alone | ≤ 17 | ≤ 23 | ≤ 32 | ≤ 36 | ≤ 89 | ≤ 161 |
 
-It also proves ten exact values, known before from exhaustive computer searches [D26]. N<sub>≥6</sub>(r,s) is the smallest N such that every graph on N
+It also proves twelve exact values, known before from exhaustive computer searches [D26]. N<sub>≥6</sub>(r,s) is the smallest N such that every graph on N
 vertices has a clique on r vertices, an independent set on s vertices or a regular induced subgraph on at least six vertices; N<sub>6</sub>(r,s) is the
 same with exactly six:
 
-| (r,s) | (3,3) | (3,4) | (3,5) | (3,6) | (4,4) |
-|---|---|---|---|---|---|
-| N<sub>≥6</sub>(r,s) | 6 | 9 | 11 | 14 | 13 |
-| N<sub>6</sub>(r,s) | 6 | 9 | 12 | 14 | 18 |
+| (r,s) | (3,3) | (3,4) | (3,5) | (3,6) | (4,4) | (4,5) |
+|---|---|---|---|---|---|---|
+| N<sub>≥6</sub>(r,s) | 6 | 9 | 11 | 14 | 13 | 16 |
+| N<sub>6</sub>(r,s) | 6 | 9 | 12 | 14 | 18 | 19 |
 
-The bounds in the row "proved in Lean" and the ten exact values are proved entirely in Lean, with nothing left to other programs. The stronger bounds in the row
+The bounds in the row "proved in Lean" and the twelve exact values are proved entirely in Lean, with nothing left to other programs. The stronger bounds in the row
 "certificate alone" are not: for them Lean proves that the method is correct, and `check.sh` does the numerical checks.
 
 ## Quick start
@@ -57,7 +57,7 @@ The bounds in the row "proved in Lean" and the ten exact values are proved entir
 You need a 64-bit C compiler with `__int128` (GCC or Clang), GNU make, bash, Python 3, `sha256sum` or `shasum`, and nauty
 (https://pallini.di.uniroma1.it/; its programs `geng`, `labelg` and `complg`).
 
-1. **Get the certificates.** They are too large for the repository (372 MB in all), so a clone contains only their claim
+1. **Get the certificates.** They are too large for the repository (371 MB in all), so a clone contains only their claim
    files. Download the `cert_*.txt` files, or the archive that contains them all, from this repository's
    [Releases page](https://github.com/pwdyson/flag_algebra_certificates/releases)
    and put them in `certificates/`.
@@ -107,7 +107,7 @@ Besides the results at the top, this repository gives (all in "Results" below):
 
 This repository contains seventeen integer certificates (tables below), the programs that check them in exact
 arithmetic, and programs that regenerate from scratch every list the check runs over. No solver, floating point or
-external data is involved in the check, with one exception: the cap values of `cert_eq7_n162` rest on four published
+external data is involved in the check, with one exception: the cap values of `cert_eq7_n161` rest on four published
 Ramsey numbers R(3,t).
 
 ## Results
@@ -122,13 +122,13 @@ condition is proved.
 
 | certificate | n | result |
 |---|---|---|
-| `cert_ge7_n90` | 90 | **N<sub>≥7</sub> ≤ 90**: every graph on 90 vertices has a regular induced subgraph on at least seven vertices. Improves 106 [FBQ]; it uses seven cap values, which `check.sh` recomputes from scratch |
+| `cert_ge7_n89` | 89 | **N<sub>≥7</sub> ≤ 89**: every graph on 89 vertices has a regular induced subgraph on at least seven vertices. Improves 106 [FBQ]; it uses seven cap values, which `check.sh` recomputes from scratch |
 
 **Exactly seven (N<sub>7</sub>).** Known: N<sub>7</sub> ≤ R(7,7) ≤ 492 [Rad].
 
 | certificate | n | result |
 |---|---|---|
-| `cert_eq7_n162` | 162 | **N<sub>7</sub> ≤ 162**: every graph on 162 vertices has a regular induced subgraph on exactly seven vertices. Rests on published Ramsey numbers as well as on the certificate: its thirteen cap values follow from R(3,3), R(3,4), R(3,5) and R(3,7) |
+| `cert_eq7_n161` | 161 | **N<sub>7</sub> ≤ 161**: every graph on 161 vertices has a regular induced subgraph on exactly seven vertices. Rests on published Ramsey numbers as well as on the certificate: its thirteen cap values follow from R(3,3), R(3,4), R(3,5) and R(3,7) |
 
 **At least six (N<sub>≥6</sub>).** Known: 21 ≤ N<sub>≥6</sub> ≤ 29 [DM26, D26]; previous certificate bound N<sub>≥6</sub> ≤ 35 [FBQ].
 
@@ -206,7 +206,7 @@ write an independent checker.
   independently.
 - **nauty**, which generates the graphs on nine vertices and removes isomorphic copies. The lists are regenerated on every
   run, and their sizes and SHA-256 are compared with recorded values.
-- **Published Ramsey numbers**, for `cert_eq7_n162` only: R(3,3) = 6, R(3,4) = 9, R(3,5) = 14, R(3,7) = 23 [Rad].
+- **Published Ramsey numbers**, for `cert_eq7_n161` only: R(3,3) = 6, R(3,4) = 9, R(3,5) = 14, R(3,7) = 23 [Rad].
 - **The degree theorem of [D26]**, for N<sub>≥6</sub> ≤ 31 and N<sub>≥6</sub> ≤ 30 only.
 
 Each run also includes controls that must fail: a deliberately wrong identity, and
@@ -214,8 +214,8 @@ the same certificate at an order where a graph of the family exists or with a ne
 
 ## Running time
 
-With 4 to 6 processes most certificates take 5 to 15 minutes. `cert_eq7_n162`, `cert_eq656_n32` and `cert_ge656_n29` take 15 to
-30 minutes, and `cert_ge7_n90` about an hour, most of it for the cap values (one process).
+With 4 to 6 processes most certificates take 5 to 15 minutes. `cert_eq7_n161`, `cert_eq656_n32` and `cert_ge656_n29` take 15 to
+30 minutes, and `cert_ge7_n89` about an hour, most of it for the cap values (one process).
 
 ## Files
 

@@ -1,0 +1,7 @@
+CB 10
+CN 7
+C@ 2
+CF 2
+Cr 1
+CJ 1
+CR 1
