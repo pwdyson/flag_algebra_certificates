@@ -4,3 +4,7 @@ check_*.log
 # the certificates (11-91 MB each) are published with the release, not kept in this repository; sha256 in SHA256SUMS
 # (their .claim files are kept)
 certificates/*.txt
+# the files of N_6 <= 34, likewise published with the release
+ten_vertex/*.cert
+ten_vertex/*.links8
+ten_vertex/*.pair6

@@ -1,0 +1,7 @@
+host 34
+sha256_cert 81ecb93ff7d8c87c51234d73d56b2c77e81a2902a740374545b23706058209a8
+sha256_links8 8b5f0f4555bf2a0a1aebb8243b812f362c02698f78cb44adc2f7002a467fce8e
+sha256_pair6 881a92d12a26bc55df4c31ef34765b5e70e74bad57b81cfb5ba058f861c8bd3e
+labelled 16069878494046
+control pair6
+statement every graph on 34 vertices has a regular induced subgraph on exactly six vertices

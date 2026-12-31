@@ -8,8 +8,8 @@ authors:
 license:
   - GPL-3.0-or-later
   - CC-BY-4.0
-version: "0.6.0"
-date-released: "2026-12-30"
+version: "0.7.0"
+date-released: "2027-01-01"
 repository-code: "https://github.com/pwdyson/flag_algebra_certificates"
 references:
   - type: article

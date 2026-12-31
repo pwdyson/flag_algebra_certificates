@@ -2,6 +2,9 @@
 
 New results:
 
+- **N<sub>6</sub> ≤ 34**: every graph on 34 vertices has a regular induced subgraph on exactly six vertices. The previous bounds were 36, by Engøy [E], and 35,
+  proposed by Engøy on 31 December 2026 [E2]. The proof adds up squares on 10-vertex graphs. It uses Engøy's idea of squares on eight roots, and adds squares on six
+  roots. It has its own folder, checker and download: [`ten_vertex/`](ten_vertex/README.md).
 - **N<sub>≥7</sub> ≤ 89**: every graph on 89 vertices has a regular induced subgraph on at least seven vertices. The
   previous bound was 106 [FBQ].
 - **N<sub>7</sub> ≤ 161**: every graph on 161 vertices has a regular induced subgraph on exactly seven vertices. The previous
@@ -20,15 +23,6 @@ proved f(n) > t(n) for 7 ≤ n ≤ 101 and for 106 ≤ n ≤ 204. N<sub>≥7</su
 t(n) = 5 for 89 ≤ n ≤ 101 and t(n) ≤ 6 for n = 102 to 105. [`F_MINUS_T.md`](F_MINUS_T.md) has a table of what is proved about f(n),
 t(n) and their difference for every n up to 300.
 
-Exactly six vertices:
-
-- **N<sub>6</sub> ≤ 34 is one step away.** `cert_eq6_n34_deg14_19` proves that a graph on 34 vertices with no regular induced
-  subgraph on six vertices must have a vertex of degree outside [14, 19]. We expect a computation in progress to show,
-  by the end of January 2027, that no such graph has a vertex of degree outside that range. The two together would give
-  N<sub>6</sub> ≤ 34.
-- In the meantime we match Engøy's **N<sub>6</sub> ≤ 36** [E], which needs no condition on the degrees, with a simpler
-  certificate.
-
 Five vertices: **N<sub>≥5</sub> ≤ 17**, which confirms, by a different method, the upper bound in Dyson and McKay's exact value
 N<sub>≥5</sub> = 17 [DM26]; theirs was an exhaustive computer search.
 
@@ -38,7 +32,7 @@ checks that no graph is missing. Except for N<sub>≥5</sub> and N<sub>5</sub> t
 | | N<sub>≥5</sub> | N<sub>5</sub> | N<sub>≥6</sub> | N<sub>6</sub> | N<sub>≥7</sub> | N<sub>7</sub> |
 |---|---|---|---|---|---|---|
 | proved in Lean | = 17 | ≤ 23 | ≤ 33 | ≤ 39 | ≤ 111 | ≤ 400 |
-| certificate alone | ≤ 17 | ≤ 23 | ≤ 32 | ≤ 36 | ≤ 89 | ≤ 161 |
+| certificate alone | ≤ 17 | ≤ 23 | ≤ 32 | ≤ 34 | ≤ 89 | ≤ 161 |
 
 It also proves twelve exact values, known before from exhaustive computer searches [D26]. N<sub>≥6</sub>(r,s) is the smallest N such that every graph on N
 vertices has a clique on r vertices, an independent set on s vertices or a regular induced subgraph on at least six vertices; N<sub>6</sub>(r,s) is the
@@ -50,12 +44,13 @@ same with exactly six:
 | N<sub>6</sub>(r,s) | 6 | 9 | 12 | 14 | 18 | 19 |
 
 The bounds in the row "proved in Lean" and the twelve exact values are proved entirely in Lean, with nothing left to other programs. The stronger bounds in the row
-"certificate alone" are not: for them Lean proves that the method is correct, and `check.sh` does the numerical checks.
+"certificate alone" are not: for them Lean proves that the method is correct, and `check.sh` does the numerical checks. The exception is N<sub>6</sub> ≤ 34, whose squares on
+ten-vertex graphs are not in the Lean files: its argument is in [`ten_vertex/README.md`](ten_vertex/README.md).
 
 ## Quick start
 
 You need a 64-bit C compiler with `__int128` (GCC or Clang), GNU make, bash, Python 3, `sha256sum` or `shasum`, and nauty
-(https://pallini.di.uniroma1.it/; its programs `geng`, `labelg` and `complg`).
+(https://pallini.di.uniroma1.it/; its programs `geng`, `labelg` and `complg`). For N<sub>6</sub> ≤ 34 see [`ten_vertex/README.md`](ten_vertex/README.md) instead.
 
 1. **Get the certificates.** They are too large for the repository (371 MB in all), so a clone contains only their claim
    files. Download the `cert_*.txt` files, or the archive that contains them all, from this repository's
@@ -97,6 +92,7 @@ All graphs are simple, and "a regular induced k" is short for a regular induced 
 - Dyson [D26] improved this to N<sub>≥6</sub> ≤ 29 and proved N<sub>6</sub> ≤ 52 (previously only the Ramsey bound N<sub>6</sub> ≤ 160).
 - Octopus Math [O] proved N<sub>6</sub> ≤ 47, with a Lean formalisation.
 - Engøy [E] proved N<sub>6</sub> ≤ 36 with a certificate on nine-vertex windows.
+- Engøy [E2] proposed N<sub>6</sub> ≤ 35 with a certificate that adds squares on eight roots over ten-vertex graphs. We have not checked his files.
 
 Besides the results at the top, this repository gives (all in "Results" below):
 
@@ -142,7 +138,9 @@ condition is proved.
 The bounds 31 and 30 rest on the degree theorem of [D26] as well as on the certificate; 32 rests on the certificate
 alone. None improves N<sub>≥6</sub> ≤ 29 [D26]; they show how far the certificate method reaches by itself.
 
-**Exactly six (N<sub>6</sub>).** Known: 28 ≤ N<sub>6</sub> [DM26]; N<sub>6</sub> ≤ 36 [E].
+**Exactly six (N<sub>6</sub>).** Known: 28 ≤ N<sub>6</sub> [DM26]; N<sub>6</sub> ≤ 36 [E]; N<sub>6</sub> ≤ 35 proposed [E2]. The best bound here is N<sub>6</sub> ≤ 34, in
+[`ten_vertex/`](ten_vertex/README.md). The certificates in this table use nine-vertex graphs only and came before it. Since N<sub>6</sub> ≤ 34, there are no such graphs on 34 or 35 vertices at
+all, so the conditional results for 35 and 34 are now only of interest for the method; the one for 33 is still new information.
 
 | certificate | n | result |
 |---|---|---|
@@ -151,7 +149,7 @@ alone. None improves N<sub>≥6</sub> ≤ 29 [D26]; they show how far the certif
 | `cert_eq6_n35_noC7` | 35 | every graph on 35 vertices with no regular induced six contains C<sub>7</sub> (the 7-cycle) or its complement as an induced subgraph. Equivalently: a proof that such a graph cannot contain C<sub>7</sub> or its complement would give N<sub>6</sub> ≤ 35 |
 | `cert_eq6_n35_no8` | 35 | every graph on 35 vertices with no regular induced six contains a regular induced subgraph on 8 vertices. Equivalently: a proof that such a graph cannot contain a regular induced subgraph on 8 vertices would give N<sub>6</sub> ≤ 35 |
 | `cert_eq6_n35_deg15_19` | 35 | every graph on 35 vertices with no regular induced six requires a vertex of degree outside [15, 19]. Equivalently: a proof that all degrees of such a graph lie in [15, 19] would give N<sub>6</sub> ≤ 35 |
-| `cert_eq6_n34_deg14_19` | 34 | every graph on 34 vertices with no regular induced six requires a vertex of degree outside [14, 19]. The computation in progress mentioned at the top should show that every degree of such a graph on n vertices, 28 ≤ n ≤ 35, lies in [n - 20, 19], which is [14, 19] at 34; this certificate would then give **N<sub>6</sub> ≤ 34** |
+| `cert_eq6_n34_deg14_19` | 34 | every graph on 34 vertices with no regular induced six requires a vertex of degree outside [14, 19]. A computation in progress should show that every degree of such a graph on n vertices, 28 ≤ n ≤ 35, lies in [n - 20, 19], which is [14, 19] at 34; this certificate would then give a second proof of N<sub>6</sub> ≤ 34 |
 | `cert_eq6_n33_deg14_18` | 33 | every graph on 33 vertices with no regular induced six requires a vertex of degree outside [14, 18]. The computation above gives [13, 19] at 33; N<sub>6</sub> ≤ 33 would also need degree 19 (equivalently 13, by complementing) excluded |
 
 So every graph on 35 vertices with no regular induced six contains induced copies of K<sub>3</sub>+C<sub>4</sub>-type, C<sub>7</sub>-type and regular
@@ -219,7 +217,8 @@ With 4 to 6 processes most certificates take 5 to 15 minutes. `cert_eq7_n161`, `
 
 ## Files
 
-- `check.sh`, `check_all.sh` -- check one certificate, or all of them.
+- `check.sh`, `check_all.sh` -- check one certificate, or all of those in `certificates/`.
+- [`ten_vertex/`](ten_vertex/README.md) -- N<sub>6</sub> ≤ 34: the argument, its own checker `ten_vertex/check.sh`, and the claim file.
 - `certificates/` -- a claim file `cert_*.claim` for each of the seventeen certificates; the certificates go here too.
 - [`METHOD.md`](METHOD.md) -- the argument and the file format.
 - [`F_MINUS_T.md`](F_MINUS_T.md) -- table of f(n), t(n) and f(n) - t(n) for n ≤ 300.
@@ -291,6 +290,8 @@ for the contents.
 - [Rad] S. P. Radziszowski, *Small Ramsey numbers*, Electronic Journal of Combinatorics, Dynamic Survey 1.
 - [E] T. N. Engøy, *Are 36 people enough?*, note and certificate (14 Dec 2026),
   https://github.com/TheodorNEngoy/six-people/tree/main/36
+- [E2] T. N. Engøy, proposed result N<sub>6</sub> ≤ 35 with certificate (31 Dec 2026),
+  https://github.com/TheodorNEngoy/six-people/tree/main/35
 - [O] Octopus Math, *math-killer*, a Lean proof of N<sub>6</sub> ≤ 47, https://github.com/octopus-sios/math-killer
 
 ## Licence
