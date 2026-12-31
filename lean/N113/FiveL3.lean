@@ -1,6 +1,6 @@
 import N113.NineScore
 
-/-! Written by `gen/ninetab.py`; nothing here has to be trusted. -/
+/-! Written by `gen/ninetab5.py`; nothing here has to be trusted. -/
 
 namespace N113.Five
 

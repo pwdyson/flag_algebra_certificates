@@ -15,7 +15,7 @@ import N113.GeaL5
 import N113.GeaL6
 import N113.GeaL7
 
-/-! The tables of the certificate `Gea` and their kernel checks; written by `gen/ninetab.py`. -/
+/-! The tables of the certificate `Gea` and their kernel checks; written by `gen/ninetabn.py`. -/
 
 namespace N113.Gea
 

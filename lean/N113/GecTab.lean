@@ -15,7 +15,7 @@ import N113.GecL5
 import N113.GecL6
 import N113.GecL7
 
-/-! The tables of the certificate `Gec` and their kernel checks; written by `gen/ninetab.py`. -/
+/-! The tables of the certificate `Gec` and their kernel checks; written by `gen/ninetabn.py`. -/
 
 namespace N113.Gec
 

@@ -4,7 +4,7 @@ import N113.NineCompl
 import N113.WideCov
 import N113.Score33
 
-/-! Written by `gen/five.py`. -/
+/-! Written by `gen/six33.py`. -/
 
 namespace N113.Six
 

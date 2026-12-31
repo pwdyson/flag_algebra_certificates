@@ -1,6 +1,6 @@
 import N113.Score11
 
-/-! Written by `gen/ninetab.py`; nothing here has to be trusted. -/
+/-! Written by `gen/ninetabn.py`; nothing here has to be trusted. -/
 
 namespace N113.Gec
 

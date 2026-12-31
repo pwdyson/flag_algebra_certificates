@@ -35,4 +35,23 @@ is "wrong MD5 refused" 1 "$(h "md5 ${z:0:32}"$'\n' | grep -c 'STOP: certificate 
 is "no hash refused" 1 "$(h '' | grep -c 'STOP: the claim file has neither')"
 export NAUTY=$T/none; z=$(sha256sum < "$T/b/c.txt" | cut -c1-64)
 is "no nauty: refused at the start" 1 "$(h "sha256 $z"$'\n' | grep -c "STOP: nauty's geng not found")"
+# check.sh from end to end with stand-in programs (family ge5: 33,156 lines "x" as the window list)
+mkdir -p "$T/n" "$T/c/bin" "$T/c/scripts" "$T/c/expected"; cp "$D/check.sh" "$T/c/"; export NAUTY=$T/n
+s() { printf '#!/bin/bash\n%s\n' "$2" > "$1"; chmod +x "$1"; }
+for p in geng labelg complg; do s "$T/n/$p" true; done
+printf 'all:\n\t@test ! -e broken\n' > "$T/c/Makefile"
+s "$T/c/scripts/make_windows.sh" 'awk "BEGIN {for (i = 0; i < 33156; i++) print \"x\"}" > "$1"'
+printf '%s  windows_ge5.g6\n' "$(awk 'BEGIN {for (i = 0; i < 33156; i++) print "x"}' | sha256sum | cut -c1-64)" > "$T/c/expected/lists.sha256"
+echo 'print("OVERFLOW BOUND OK")' > "$T/c/scripts/bound.py"
+s "$T/c/bin/overlap36" 'echo PASS'; s "$T/c/bin/overlap36_mutant" 'echo FAIL'
+s "$T/c/bin/score9" '[ "$(head -n 1 "$1" | cut -d" " -f1)" = 16 ] && s= || s=-
+if [ -e "$(dirname "$0")/../crash" ] && mkdir "$(dirname "$0")/../crashed" 2> /dev/null; then echo "out of paper" >&2; exit 3; fi
+awk -v s=$s "{print NR, s 5}"'
+printf '17 9 0\npool 2 1 0\n' > "$T/c/c.txt"
+printf 'family ge5\nwindows all\ndeg none\nsha256 %s\nstatement fine\n' "$(sha256sum < "$T/c/c.txt" | cut -c1-64)" > "$T/c/c.claim"
+run() { rm -rf "$T"/c/work_* "$T"/c/check_c_*.log; o=$(bash "$T/c/check.sh" "$T/c/c.txt" 2 2>&1); rc=$?; k=$(ls -d "$T"/c/work_* 2> /dev/null | wc -l | tr -d ' '); }
+run; is "stand-in certificate verified" "0 1" "$rc $(echo "$o" | grep -c 'CERTIFICATE VERIFIED: fine')"; is "work folder deleted after a PASS" 0 "$k"
+KEEP_WORK=1; export KEEP_WORK; run; is "work folder kept with KEEP_WORK=1" 1 "$k"; unset KEEP_WORK
+touch "$T/c/broken"; run; is "failed make: stopped, old programs not used" "1 1 0" "$rc $(echo "$o" | grep -c 'STOP: the programs did not compile') $(echo "$o" | grep -c 'score9:')"; rm "$T/c/broken"
+touch "$T/c/crash"; run; is "a score9 process that fails: reported, not verified, folder kept" "1 1 0 1" "$rc $(echo "$o" | grep -c 'FAIL: score9 exit 3 on part_a[ab]: out of paper') $(echo "$o" | grep -c VERIFIED) $k"
 [ $bad -eq 0 ] && echo "ALL PASS" || echo "SOME FAILED"; exit $bad

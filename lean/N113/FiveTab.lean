@@ -15,7 +15,7 @@ import N113.FiveL5
 import N113.FiveL6
 import N113.FiveL7
 
-/-! The tables of the certificate `Five` and their kernel checks; written by `gen/ninetab.py`. -/
+/-! The tables of the certificate `Five` and their kernel checks; written by `gen/ninetab5.py`. -/
 
 namespace N113.Five
 

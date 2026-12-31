@@ -1,6 +1,6 @@
 import N113.Score33
 
-/-! Written by `gen/ninetab.py`; nothing here has to be trusted. -/
+/-! Written by `gen/ninetab6_33.py`; nothing here has to be trusted. -/
 
 namespace N113.Six
 

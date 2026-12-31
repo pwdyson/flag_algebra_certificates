@@ -1,6 +1,6 @@
 import N113.Score400
 
-/-! Written by `gen/ninetab.py`; nothing here has to be trusted. -/
+/-! Written by `gen/ninetabeq7_400.py`; nothing here has to be trusted. -/
 
 namespace N113.Eqv
 

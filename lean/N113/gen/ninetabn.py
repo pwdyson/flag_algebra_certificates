@@ -34,7 +34,7 @@ d = (len(lv) - 1).bit_length(); lv += [0] * ((1 << d) - len(lv)); ll = [sum(int(
 def sub(pre, idx, k, dep): return f'(.leaf {pre}{idx})' if k == dep else f'(.node {sub(pre, idx, k + 1, dep)} {sub(pre, idx + (1 << k), k + 1, dep)})'     # low bit first
 def files(kind, xs, dep, top=3):        # one file per value of the low `top` bits
     for f in range(1 << top):
-        w = open(f'{out}/{name}{kind}{f}.lean', 'w'); print(f'import N113.Score{N}\n\n/-! Written by `gen/ninetab.py`; nothing here has to be trusted. -/\n\nnamespace N113.{name}\n\nopen N46 (Tree)\n', file=w)
+        w = open(f'{out}/{name}{kind}{f}.lean', 'w'); print(f'import N113.Score{N}\n\n/-! Written by `gen/ninetabn.py`; nothing here has to be trusted. -/\n\nnamespace N113.{name}\n\nopen N46 (Tree)\n', file=w)
         for i in range(f, len(xs), 1 << top): print(f'def {kind.lower()}{i} : Nat := 0x{xs[i]:x}', file=w)
         print(f'\ndef {kind}{f} : Tree := {sub(kind.lower(), f, top, dep)}', file=w)
         if kind == 'V': print('\nset_option maxRecDepth 100000\n\n/-- Every leaf holds sixteen vectors of the right form. -/\ntheorem ' + f'ok{f} : Nine{N}.okTree V{f} = true := by decide +kernel', file=w)
@@ -44,7 +44,7 @@ nest = lambda k, idx, c: f'{c}{idx}' if k == 3 else f'(.node {nest(k + 1, idx, c
 inv = '\n'.join(f'theorem inv{b} : Nine.rowsOk labels {128 * b} 128 = true := by decide +kernel' for b in range(8))
 open(f'{out}/{name}Tab.lean', 'w').write('\n'.join(f'import N113.{name}{c}{f}' for c in 'VL' for f in range(8)) + f'''
 
-/-! The tables of the certificate `{name}` and their kernel checks; written by `gen/ninetab.py`. -/
+/-! The tables of the certificate `{name}` and their kernel checks; written by `gen/ninetabn.py`. -/
 
 namespace N113.{name}
 

@@ -73,6 +73,8 @@ You need a 64-bit C compiler with `__int128` (GCC or Clang), GNU make, bash, Pyt
 
 `check.sh` compiles the programs, refuses a certificate whose SHA-256 is not the one in its claim file, and writes a log
 `check_<certificate>_<time>.log`.
+Its working folder `work_<certificate>_<time>` (up to 200 MB) is deleted after a pass and kept after a failure; `KEEP_WORK=1`
+keeps it always.
 
 ## Notation
 

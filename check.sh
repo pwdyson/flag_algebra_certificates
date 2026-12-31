@@ -32,7 +32,8 @@
 # must; otherwise, for eq6 / ge6 with windows all, the certificate scored with host order 27 / 20, where such graphs
 # exist, must; otherwise skipped (logged).
 # JOBS: parallel score9 processes (default 4). nauty: $NAUTY (directory with geng, labelg, complg) or PATH.
-# Log: check_<cert>_<YYYYMMDD_HHMMSS>.log beside this script; exit 0 = PASS.
+# Log: check_<cert>_<YYYYMMDD_HHMMSS>.log beside this script; exit 0 = PASS. Its folder work_<cert>_<time> (up to 200 MB)
+# is deleted after a PASS, kept after a failure or with KEEP_WORK=1.
 set -u
 # macOS: no sha256sum / md5sum before macOS 13 or so, and wc pads its counts with spaces
 command -v sha256sum > /dev/null || sha256sum() { shasum -a 256; }
@@ -62,7 +63,7 @@ if [ -n "$SH" ]; then [ "$(sha256sum < "$C" | cut -c1-64)" = "$SH" ] || stop "ce
 elif [ -n "$MD" ]; then [ "$(md5sum < "$C" | cut -c1-32)" = "$MD" ] || stop "certificate MD5 differs from the claim file"
 else stop "the claim file has neither a sha256 nor an md5 line"; fi
 for t in geng labelg complg; do command -v "${NAUTY:+$NAUTY/}$t" > /dev/null || stop "nauty's $t not found: set NAUTY to its directory"; done
-make -C "$D" -s 2>&1 | say
+make -C "$D" -s 2>&1 | say; [ "${PIPESTATUS[0]}" -eq 0 ] || stop "the programs did not compile"   # never go on with old programs
 n=$(head -n 1 "$C" | cut -d' ' -f1); echo "host order n = $n" | say
 # 0. the degree line against the claim
 nd=$(grep -c '^deg ' "$C")
@@ -104,7 +105,9 @@ fi
 ns=$(awk '$1 == 1' "$W/sel.txt" | wc -l); echo "claimed windows ($WIN): $ns of $NW" | say
 # 4. every claimed window total < 0 (score9 lines: chunk index, total, ...; in list order)
 per=$(( (NW + J - 1) / J )); split -l "$per" -a 2 "$W/$WL" "$W/part_"
-for p in "$W"/part_??; do ( CG9_FAMILY=$FAM "$D/bin/score9" "$C" < "$p" > "$p.out" 2> "$p.err" ) & done; wait
+for p in "$W"/part_??; do ( CG9_FAMILY=$FAM "$D/bin/score9" "$C" < "$p" > "$p.out" 2> "$p.err"; echo $? > "$p.rc" ) & done; wait
+for p in "$W"/part_??; do
+  [ "$(cat "$p.rc")" = 0 ] || bad "score9 exit $(cat "$p.rc") on $(basename "$p"): $(tail -n 1 "$p.err")"; done
 cat "$W"/part_??.out > "$W/totals.txt"; head -n 1 "$W/part_aa.err" | say
 tot=$(wc -l < "$W/totals.txt")
 paste -d' ' "$W/sel.txt" "$W/totals.txt" | awk '
@@ -118,7 +121,7 @@ neg=$(paste -d' ' "$W/sel.txt" "$W/totals.txt" | awk '$1 == 1 && substr($3, 1, 1
 if [ $NOLOC -eq 0 ]; then
   CG9_FAMILY=$FAM "$D/bin/local_check" "$W/nodeg.txt" < "$W/J_pair.g6" 2>&1 | tail -n 3 | say
   tail -n 3 "$LOG" | grep -q 'PASS: every local inequality holds' || bad "local inequalities"
-else   # squares only: no local terms (score9 also refuses a nonzero pool weight for this family)
+else   # squares only: no local terms (score9 refuses a nonzero pool weight too, except for ge656: this is the test for it)
   pz=$(awk '$1 == "pool" || $1 == "poolc" {for (i = 4; i <= NF; i++) if ($i != 0) nz++; n++} END {print n + 0, nz + 0}' "$C")
   set -- $pz
   [ "$1" -ge 1 ] && [ "$2" -eq 0 ] && echo "pool lines: $1, every weight 0 (squares only; no local inequalities to check)" | say \
@@ -168,5 +171,6 @@ else
   echo "negative control: skipped (no degree line and no rooted3 squares in this certificate)" | say
 fi
 if [ $fail -eq 0 ]; then echo "CERTIFICATE VERIFIED: $ST" | say
+  [ "${KEEP_WORK:-0}" = 1 ] || rm -rf "$W"
 else echo "CHECK FAILED" | say; fi
 exit $fail

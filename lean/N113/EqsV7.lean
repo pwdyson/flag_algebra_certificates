@@ -1,6 +1,6 @@
 import N113.Score39
 
-/-! Written by `gen/ninetab.py`; nothing here has to be trusted. -/
+/-! Written by `gen/ninetabeq_39.py`; nothing here has to be trusted. -/
 
 namespace N113.Eqs
 

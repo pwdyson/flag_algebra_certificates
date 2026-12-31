@@ -15,7 +15,7 @@ import N113.EqcL5
 import N113.EqcL6
 import N113.EqcL7
 
-/-! The tables of the certificate `Eqc` and their kernel checks; written by `gen/ninetab.py`. -/
+/-! The tables of the certificate `Eqc` and their kernel checks; written by `gen/ninetabn.py`. -/
 
 namespace N113.Eqc
 

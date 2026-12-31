@@ -15,7 +15,7 @@ import N113.EqaL5
 import N113.EqaL6
 import N113.EqaL7
 
-/-! The tables of the certificate `Eqa` and their kernel checks; written by `gen/ninetab.py`. -/
+/-! The tables of the certificate `Eqa` and their kernel checks; written by `gen/ninetabn.py`. -/
 
 namespace N113.Eqa
 

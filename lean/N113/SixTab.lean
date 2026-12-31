@@ -15,7 +15,7 @@ import N113.SixL5
 import N113.SixL6
 import N113.SixL7
 
-/-! The tables of the certificate `Six` and their kernel checks; written by `gen/ninetab.py`. -/
+/-! The tables of the certificate `Six` and their kernel checks; written by `gen/ninetab6_33.py`. -/
 
 namespace N113.Six
 
