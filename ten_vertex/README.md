@@ -1,22 +1,22 @@
-# N<sub>6</sub> ≤ 34, by squares on 10-vertex graphs
+# N<sub>6</sub> ≤ 33, by squares on 10-vertex graphs
 
-`eq6_n34` proves that every graph on 34 vertices has a regular induced subgraph on exactly six vertices. There is no condition on the degrees.
+`eq6_n33` proves that every graph on 33 vertices has a regular induced subgraph on exactly six vertices. There is no condition on the degrees.
 This folder has its own checker and does not change the other certificates or their checks.
 
 ## Checking it
 
-1. Download `eq6_n34_ten_vertex.zip` from the [Releases page](https://github.com/pwdyson/flag_algebra_certificates/releases) and unpack it here:
-   `eq6_n34.cert`, `eq6_n34.links8` and `eq6_n34.pair6`.
+1. Download `eq6_n33_ten_vertex.zip` from the [Releases page](https://github.com/pwdyson/flag_algebra_certificates/releases) and unpack it here:
+   `eq6_n33.cert`, `eq6_n33.links8` and `eq6_n33.pair6`.
 2. With nauty's source directory after `make` (the library is needed, not only the programs) and about 5.5 GB of free memory:
 
        export NAUTY=/path/to/nauty
-       bash check.sh eq6_n34 5
+       bash check.sh eq6_n33 5
 
-   The last line should be `CERTIFICATE VERIFIED: every graph on 34 vertices has a regular induced subgraph on exactly six vertices`.
+   The last line should be `CERTIFICATE VERIFIED: every graph on 33 vertices has a regular induced subgraph on exactly six vertices`.
 
 ## The argument
 
-Suppose G is a graph on n = 34 vertices with no regular induced subgraph on exactly six vertices; call such graphs admissible. Every induced subgraph of G is
+Suppose G is a graph on n = 33 vertices with no regular induced subgraph on exactly six vertices; call such graphs admissible. Every induced subgraph of G is
 admissible, and so is the complement of G. Three quantities, each a sum over the 10-vertex subsets T of G, are ≥ 0 for every such G:
 
 1. **The 9-vertex part** (`.cert`): squares and local inequalities on 9-vertex graphs, as in [`METHOD.md`](../METHOD.md). Each 9-vertex graph has an exact
